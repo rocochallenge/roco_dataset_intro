@@ -157,6 +157,1351 @@
     .contact-fallback[hidden] { display: none; }
     .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     @media (max-width: 600px) { .contact-card { padding: 20px; } .contact-grid { grid-template-columns: 1fr; } .contact-field.full { grid-column: auto; } .contact-actions { align-items: flex-start; flex-direction: column; } }
+
+    /* Animated Real-world Evaluation Workflow */
+    .eval-flow {
+      max-width: 100%;
+      margin: 0 auto 36px;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(74, 112, 239, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 100%, rgba(110, 231, 216, 0.1) 0%, transparent 42%),
+        var(--card-dark);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 46px rgba(4, 8, 22, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ef-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(43, 54, 104, 0.75);
+    }
+    .ef-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ef-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(74, 112, 239, 0.16);
+      border: 1px solid rgba(74, 112, 239, 0.55);
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .ef-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+      animation: ef-pulse-dot 1.8s ease-in-out infinite;
+    }
+    .eval-flow.is-paused .ef-badge-dot { animation-play-state: paused; opacity: 0.55; }
+    .ef-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .ef-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ef-step-counter {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid var(--line);
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-right: 4px;
+    }
+    .ef-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .ef-ctrl-btn:hover {
+      background: rgba(74, 112, 239, 0.22);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .ef-ctrl-btn:focus-visible,
+    .ef-node:focus-visible,
+    .ef-jump-link:focus-visible,
+    .ef-video-toggle:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+    .ef-ctrl-btn.is-primary {
+      background: rgba(74, 112, 239, 0.24);
+      border-color: rgba(110, 231, 216, 0.5);
+      color: #fff;
+    }
+
+    /* Top Flowchart Stepper */
+    .ef-stepper-wrap {
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin: 0 -2px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .ef-stepper {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+      align-items: center;
+      min-width: 720px;
+    }
+    .ef-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 10px 15px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: rgba(11, 16, 32, 0.78);
+      color: var(--muted);
+      font: inherit;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, color 0.25s ease;
+    }
+    .ef-node:hover {
+      border-color: rgba(110, 231, 216, 0.55);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+    .ef-node-num {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(178, 186, 218, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+    .ef-node-check {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(110, 231, 216, 0.16);
+      color: var(--accent-2);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .ef-node-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(74, 112, 239, 0.12);
+      border: 1px solid rgba(74, 112, 239, 0.3);
+      color: #a9beff;
+      transition: all 0.25s ease;
+    }
+    .ef-node-icon svg { width: 20px; height: 20px; display: block; }
+    .ef-node-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: inherit;
+    }
+    .ef-node-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+    .ef-node-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .ef-node.is-done {
+      border-color: rgba(74, 112, 239, 0.55);
+      background: rgba(20, 31, 64, 0.82);
+      color: #d7e1ff;
+    }
+    .ef-node.is-done .ef-node-icon {
+      background: rgba(74, 112, 239, 0.22);
+      border-color: rgba(110, 231, 216, 0.35);
+      color: var(--accent-2);
+    }
+    .ef-node.is-done .ef-node-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .ef-node.is-done .ef-node-progress-bar {
+      transform: scaleX(1);
+      opacity: 0.45;
+    }
+    .ef-node.is-active {
+      border-color: var(--accent-2);
+      background: linear-gradient(180deg, rgba(74, 112, 239, 0.22), rgba(11, 16, 32, 0.92));
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(110, 231, 216, 0.25), 0 8px 24px rgba(74, 112, 239, 0.3);
+    }
+    .ef-node.is-active .ef-node-num { color: var(--accent-2); }
+    .ef-node.is-active .ef-node-icon {
+      background: linear-gradient(135deg, rgba(74, 112, 239, 0.38), rgba(110, 231, 216, 0.22));
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+      box-shadow: 0 0 14px rgba(110, 231, 216, 0.35);
+    }
+    .ef-node.is-active .ef-node-progress-bar {
+      animation: ef-node-fill var(--ef-duration, 6500ms) linear forwards;
+    }
+    .eval-flow.is-paused .ef-node.is-active .ef-node-progress-bar {
+      animation-play-state: paused;
+    }
+
+    .ef-connector {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .ef-connector-line {
+      width: 100%;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(74, 112, 239, 0.45) 0 4px,
+        transparent 4px 8px
+      );
+      position: relative;
+    }
+    .ef-connector::after {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 50%;
+      width: 8px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+      transform: translateY(-50%);
+      opacity: 0.35;
+      animation: ef-connector-pulse 1.9s linear infinite;
+    }
+    .ef-connector.is-lit .ef-connector-line {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .ef-connector.is-lit::after {
+      opacity: 1;
+      width: 10px;
+      animation-duration: 1.25s;
+    }
+    .eval-flow.is-paused .ef-connector::after { animation-play-state: paused; }
+
+    /* Main Stage Container */
+    .ef-stages {
+      position: relative;
+      background: rgba(11, 16, 32, 0.85);
+      border: 1px solid rgba(43, 54, 104, 0.9);
+      border-radius: 16px;
+      padding: 22px;
+      min-height: 360px;
+    }
+    .ef-stage {
+      display: none;
+      animation: ef-stage-enter 0.38s ease both;
+    }
+    .ef-stage.is-active { display: block; }
+
+    .ef-stage-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 18px;
+    }
+    .ef-stage-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ef-stage-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(74, 112, 239, 0.22);
+      border: 1px solid rgba(74, 112, 239, 0.55);
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .ef-stage-head h4 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ef-stage-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      width: 100%;
+    }
+
+    /* Shared Animated Beam / Stream */
+    .ef-stream {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 78px;
+    }
+    .ef-stream-track {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(74, 112, 239, 0.16);
+      border: 1px solid rgba(74, 112, 239, 0.38);
+      overflow: hidden;
+    }
+    .ef-stream-packet {
+      position: absolute;
+      top: 50%;
+      left: -24px;
+      width: 22px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--accent-2));
+      box-shadow: 0 0 10px var(--accent-2);
+      transform: translateY(-50%);
+      animation: ef-stream-move 1.5s linear infinite;
+    }
+    .ef-stream-packet:nth-child(2) { animation-delay: 0.5s; }
+    .ef-stream-packet:nth-child(3) { animation-delay: 1s; }
+    .ef-stream-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-2);
+      text-align: center;
+      white-space: nowrap;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(110, 231, 216, 0.08);
+      border: 1px solid rgba(110, 231, 216, 0.24);
+    }
+    .eval-flow.is-paused .ef-stream-packet { animation-play-state: paused; }
+
+    /* Stage 1: Data Collection & Dataset */
+    .ef-s1-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) 104px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .ef-video-shell {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #060914;
+      border: 1px solid rgba(74, 112, 239, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      aspect-ratio: 16 / 9;
+    }
+    .ef-video-shell video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .ef-rec-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 16, 32, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ecf0ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .ef-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff5c72;
+      box-shadow: 0 0 8px #ff5c72;
+      animation: ef-pulse-dot 1.2s ease-in-out infinite;
+    }
+    .ef-video-toggle {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(11, 16, 32, 0.78);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .ef-video-toggle:hover {
+      background: rgba(74, 112, 239, 0.85);
+      border-color: var(--accent-2);
+    }
+
+    .ef-dataset-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(20, 27, 52, 0.96), rgba(13, 19, 39, 0.96));
+      border: 1px solid rgba(110, 231, 216, 0.35);
+      box-shadow: 0 0 24px rgba(74, 112, 239, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .ef-logo-orb {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 25%, rgba(110, 231, 216, 0.25), rgba(74, 112, 239, 0.22));
+      border: 1px solid rgba(110, 231, 216, 0.45);
+      box-shadow: 0 0 22px rgba(74, 112, 239, 0.28);
+      animation: ef-float 3.2s ease-in-out infinite;
+    }
+    .ef-logo-orb svg { width: 38px; height: 38px; display: block; }
+    .ef-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .ef-card-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ef-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .ef-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #d7e5ff;
+      background: rgba(74, 112, 239, 0.16);
+      border: 1px solid rgba(74, 112, 239, 0.4);
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .ef-stage.is-active .ef-chip {
+      animation: ef-chip-in 0.4s ease forwards;
+    }
+    .ef-stage.is-active .ef-chip:nth-child(1) { animation-delay: 0.15s; }
+    .ef-stage.is-active .ef-chip:nth-child(2) { animation-delay: 0.35s; }
+    .ef-stage.is-active .ef-chip:nth-child(3) { animation-delay: 0.55s; }
+    .ef-stage.is-active .ef-chip:nth-child(4) { animation-delay: 0.75s; border-color: rgba(110, 231, 216, 0.45); color: var(--accent-2); }
+
+    /* Stage 2: Download Dataset & Train Policy */
+    .ef-s2-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) 98px minmax(0, 1.4fr) 74px minmax(0, 0.92fr);
+      gap: 10px;
+      align-items: center;
+    }
+    .ef-mini-card {
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: rgba(20, 27, 52, 0.88);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .ef-mini-card.is-accent {
+      border-color: rgba(110, 231, 216, 0.42);
+      box-shadow: 0 0 22px rgba(74, 112, 239, 0.22);
+    }
+    .ef-train-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(18, 26, 54, 0.96), rgba(11, 16, 32, 0.96));
+      border: 1px solid rgba(74, 112, 239, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ef-train-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ef-gpu-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(110, 231, 216, 0.12);
+      border: 1px solid rgba(110, 231, 216, 0.35);
+      color: var(--accent-2);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .ef-loss-box {
+      background: rgba(7, 11, 24, 0.86);
+      border: 1px solid rgba(43, 54, 104, 0.85);
+      border-radius: 10px;
+      padding: 8px 10px 6px;
+    }
+    .ef-loss-svg { width: 100%; height: 92px; display: block; overflow: visible; }
+    .ef-loss-path {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+    }
+    .ef-stage.is-active .ef-loss-path {
+      animation: ef-draw-loss 4.2s cubic-bezier(0.22, 0.75, 0.3, 1) forwards;
+    }
+    .ef-loss-area {
+      opacity: 0;
+    }
+    .ef-stage.is-active .ef-loss-area {
+      animation: ef-fade-in 1.4s ease 0.8s forwards;
+    }
+    .ef-loss-dot {
+      fill: #fff;
+      stroke: var(--accent-2);
+      stroke-width: 2.5;
+      opacity: 0;
+    }
+    .ef-stage.is-active .ef-loss-dot {
+      animation: ef-fade-in 0.4s ease 3.6s forwards, ef-pulse-dot 1.4s ease-in-out 3.8s infinite;
+    }
+    .ef-train-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .ef-train-meta strong { color: var(--accent-2); }
+    .ef-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .ef-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s linear;
+    }
+    .ef-ckpt-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(110, 231, 216, 0.12);
+      border: 1px solid rgba(110, 231, 216, 0.45);
+      color: var(--accent-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: 0 0 14px rgba(110, 231, 216, 0.18);
+    }
+    .ef-arch-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ef-arch-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(74, 112, 239, 0.18);
+      border: 1px solid rgba(74, 112, 239, 0.4);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #d6e2ff;
+    }
+
+    /* Stage 3: Fill & Submit Evaluation Form */
+    .ef-s3-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) 86px minmax(0, 0.85fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .ef-mock-form {
+      background: rgba(20, 27, 52, 0.92);
+      border: 1px solid rgba(74, 112, 239, 0.42);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .ef-mock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(43, 54, 104, 0.7);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .ef-mock-dots { display: flex; gap: 5px; }
+    .ef-mock-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(178, 186, 218, 0.35); }
+    .ef-mock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 10px;
+    }
+    .ef-mock-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ef-mock-field.is-full { grid-column: 1 / -1; }
+    .ef-mock-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .ef-mock-input {
+      min-height: 29px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #0b1020;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ef-mock-input.is-typing {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(110, 231, 216, 0.2);
+    }
+    .ef-mock-input.is-typing::after {
+      content: "";
+      display: inline-block;
+      width: 1.5px;
+      height: 13px;
+      background: var(--accent-2);
+      margin-left: 2px;
+      animation: ef-caret 0.65s steps(1) infinite;
+    }
+    .ef-mock-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .ef-mock-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ef-mock-submit.is-pressed {
+      transform: scale(0.95);
+      background: #3a61e6;
+      box-shadow: 0 0 18px rgba(110, 231, 216, 0.6);
+    }
+    .ef-mock-submit.is-sent {
+      background: rgba(110, 231, 216, 0.2);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+    .ef-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-2);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(110, 231, 216, 0.08);
+      border: 1px solid rgba(110, 231, 216, 0.26);
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .ef-jump-link:hover {
+      background: rgba(110, 231, 216, 0.16);
+      text-decoration: none;
+      transform: translateY(1px);
+    }
+
+    .ef-dispatch {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .ef-plane {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(74, 112, 239, 0.2);
+      border: 1px solid rgba(110, 231, 216, 0.45);
+      color: var(--accent-2);
+      opacity: 0.45;
+      transform: translateX(-12px) scale(0.9);
+      transition: all 0.45s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+    .ef-dispatch.is-flying .ef-plane {
+      opacity: 1;
+      transform: translateX(14px) scale(1.06);
+      box-shadow: 0 0 18px rgba(110, 231, 216, 0.55);
+    }
+    .ef-queue-card {
+      padding: 18px 15px;
+      border-radius: 14px;
+      background: rgba(20, 27, 52, 0.88);
+      border: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .ef-queue-card.is-queued {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 24px rgba(110, 231, 216, 0.22);
+    }
+    .ef-queue-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      transition: all 0.3s ease;
+    }
+    .ef-queue-card.is-queued .ef-queue-status {
+      background: rgba(110, 231, 216, 0.16);
+      border-color: rgba(110, 231, 216, 0.5);
+      color: var(--accent-2);
+    }
+
+    /* Stage 4: Deployment & Real-world Testing */
+    .ef-deploy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(20, 27, 52, 0.9);
+      border: 1px solid rgba(74, 112, 239, 0.42);
+    }
+    .ef-deploy-chain {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ef-deploy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(11, 16, 32, 0.85);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ef-deploy-pill svg { width: 16px; height: 16px; color: var(--accent-2); }
+    .ef-deploy-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+    .ef-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .ef-telemetry-text {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent-2);
+    }
+    .ef-telemetry-bar {
+      width: 84px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .ef-telemetry-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.45s ease;
+    }
+
+    .ef-scene-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ef-scene-card {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      background: rgba(20, 27, 52, 0.86);
+      border: 1px solid var(--line);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .ef-scene-card.is-scanning {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 1px rgba(110, 231, 216, 0.25), 0 10px 26px rgba(74, 112, 239, 0.34);
+      transform: translateY(-2px);
+    }
+    .scene-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background:
+        linear-gradient(rgba(74, 112, 239, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 112, 239, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 50% 45%, rgba(74, 112, 239, 0.18), rgba(9, 13, 28, 0.96));
+      background-size: 18px 18px, 18px 18px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .scene-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .scene-slot:has(img) .scene-placeholder-inner {
+      display: none;
+    }
+    .scene-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .scene-placeholder-inner svg {
+      width: 28px;
+      height: 28px;
+      color: rgba(110, 231, 216, 0.72);
+    }
+    .scene-placeholder-label {
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: rgba(178, 186, 218, 0.82);
+    }
+    .ef-scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -20%;
+      height: 36%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(110, 231, 216, 0.28), transparent);
+      border-bottom: 1.5px solid rgba(110, 231, 216, 0.75);
+      opacity: 0;
+    }
+    .ef-scene-card.is-scanning .ef-scan-line {
+      opacity: 1;
+      animation: ef-scan-sweep 1.55s ease-in-out infinite;
+    }
+    .eval-flow.is-paused .ef-scene-card.is-scanning .ef-scan-line { animation-play-state: paused; }
+    .ef-scene-meta {
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px solid rgba(43, 54, 104, 0.8);
+    }
+    .ef-scene-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ef-scene-state {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ef-scene-card.is-scanning .ef-scene-state {
+      background: rgba(110, 231, 216, 0.18);
+      color: var(--accent-2);
+    }
+
+    /* Stage 5: Scores Delivered via Email & Cloud */
+    .ef-s5-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ef-engine-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ef-engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(74, 112, 239, 0.25), rgba(110, 231, 216, 0.16));
+      border: 1px solid rgba(110, 231, 216, 0.5);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(74, 112, 239, 0.26);
+    }
+    .ef-branch-svg {
+      width: 100%;
+      max-width: 520px;
+      height: 36px;
+      display: block;
+    }
+    .ef-branch-line {
+      fill: none;
+      stroke: rgba(74, 112, 239, 0.55);
+      stroke-width: 2;
+      stroke-dasharray: 5 5;
+    }
+    .ef-branch-pulse {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 2.5;
+      stroke-dasharray: 18 180;
+      stroke-dashoffset: 198;
+      animation: ef-branch-flow 1.8s linear infinite;
+    }
+    .eval-flow.is-paused .ef-branch-pulse { animation-play-state: paused; }
+
+    .ef-s5-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ef-delivery-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(170deg, rgba(20, 27, 52, 0.94), rgba(12, 18, 36, 0.96));
+      border: 1px solid rgba(74, 112, 239, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ef-delivery-card.is-cloud {
+      border-color: rgba(110, 231, 216, 0.45);
+    }
+    .ef-delivery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ef-delivery-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ef-delivery-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(74, 112, 239, 0.2);
+      border: 1px solid rgba(110, 231, 216, 0.4);
+      color: var(--accent-2);
+    }
+    .ef-delivery-icon svg { width: 22px; height: 22px; }
+    .ef-delivery-title { font-size: 14.5px; font-weight: 700; color: #fff; margin: 0; }
+    .ef-delivery-sub { font-size: 11px; color: var(--muted); margin: 0; }
+    .ef-status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(110, 231, 216, 0.14);
+      border: 1px solid rgba(110, 231, 216, 0.42);
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+    .ef-email-meta {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(11, 16, 32, 0.8);
+      border: 1px solid rgba(43, 54, 104, 0.8);
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.45;
+    }
+    .ef-email-meta strong { color: var(--text); }
+    .ef-score-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ef-score-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 38px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      opacity: 0.3;
+      transform: translateX(-6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .ef-score-row.is-revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .ef-score-bar-bg {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .ef-score-bar-fg {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.65s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+    .ef-score-row.is-revealed .ef-score-bar-fg {
+      width: var(--score-pct, 90%);
+    }
+    .ef-score-val {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+    .ef-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(43, 54, 104, 0.75);
+      font-size: 12px;
+    }
+    .ef-avg-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(74, 112, 239, 0.22);
+      border: 1px solid rgba(110, 231, 216, 0.45);
+      color: #fff;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .ef-cloud-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .ef-cloud-file {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(11, 16, 32, 0.82);
+      border: 1px solid rgba(43, 54, 104, 0.8);
+      font-size: 12px;
+      opacity: 0.35;
+      transform: translateY(5px);
+      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+    }
+    .ef-cloud-file.is-synced {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(110, 231, 216, 0.38);
+    }
+    .ef-cloud-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ef-cloud-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(110, 231, 216, 0.16);
+      color: var(--accent-2);
+    }
+    .ef-cloud-size {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Keyframes */
+    @keyframes ef-pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    @keyframes ef-node-fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes ef-connector-pulse {
+      0% { left: -10px; }
+      100% { left: calc(100% + 4px); }
+    }
+    @keyframes ef-stage-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ef-stream-move {
+      0% { left: -26px; }
+      100% { left: calc(100% + 6px); }
+    }
+    @keyframes ef-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes ef-chip-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ef-draw-loss {
+      from { stroke-dashoffset: 290; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ef-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes ef-caret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes ef-scan-sweep {
+      0% { top: -36%; }
+      100% { top: 100%; }
+    }
+    @keyframes ef-branch-flow {
+      from { stroke-dashoffset: 198; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .ef-s1-grid,
+      .ef-s2-grid,
+      .ef-s3-grid {
+        grid-template-columns: 1fr;
+      }
+      .ef-stream {
+        flex-direction: row;
+        padding: 4px 0;
+      }
+      .ef-stream-track { max-width: 140px; }
+      .ef-scene-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ef-s5-cards {
+        grid-template-columns: 1fr;
+      }
+      .ef-branch-svg { display: none; }
+    }
+    @media (max-width: 600px) {
+      .eval-flow { padding: 16px; }
+      .ef-stages { padding: 16px; }
+      .ef-mock-grid { grid-template-columns: 1fr; }
+      .ef-mock-field.is-full { grid-column: auto; }
+      .ef-scene-grid { grid-template-columns: 1fr; }
+      .ef-telemetry { margin-left: 0; width: 100%; justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ef-badge-dot,
+      .ef-connector::after,
+      .ef-node.is-active .ef-node-progress-bar,
+      .ef-stream-packet,
+      .ef-rec-dot,
+      .ef-logo-orb,
+      .ef-scene-card.is-scanning .ef-scan-line,
+      .ef-branch-pulse {
+        animation: none !important;
+      }
+      .ef-stage,
+      .ef-chip,
+      .ef-loss-path,
+      .ef-loss-area,
+      .ef-loss-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .ef-node.is-active .ef-node-progress-bar {
+        transform: scaleX(1);
+      }
+      .ef-score-row,
+      .ef-cloud-file {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .ef-score-bar-fg {
+        width: var(--score-pct, 90%) !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -353,6 +1698,574 @@
     <div class="wrap">
       <h2>Submit for Real-world Evaluation</h2>
       <p class="contact-copy">Submit your model weights and project code for real-world evaluation. Your submission is sent to <a href="mailto:rocochallenge@gmail.com">rocochallenge@gmail.com</a>. The first submission may require the evaluation team to confirm the form service activation email.</p>
+
+      <div class="eval-flow" id="eval-flow" role="region" aria-label="Real-world Evaluation Workflow">
+        <div class="ef-header">
+          <div class="ef-heading">
+            <span class="ef-badge"><span class="ef-badge-dot" aria-hidden="true"></span>End-to-End Evaluation Pipeline</span>
+            <h3 class="ef-title">How Real-world Evaluation Works</h3>
+          </div>
+          <div class="ef-controls">
+            <span class="ef-step-counter" id="ef-step-counter" aria-live="polite">Step 1 / 5</span>
+            <button type="button" class="ef-ctrl-btn" id="ef-prev" aria-label="Previous workflow step">‹ Prev</button>
+            <button type="button" class="ef-ctrl-btn is-primary" id="ef-toggle" aria-pressed="false" aria-label="Pause automatic playback">❚❚ Pause</button>
+            <button type="button" class="ef-ctrl-btn" id="ef-next" aria-label="Next workflow step">Next ›</button>
+          </div>
+        </div>
+
+        <div class="ef-stepper-wrap">
+          <div class="ef-stepper" role="group" aria-label="Evaluation lifecycle steps">
+            <button type="button" class="ef-node is-active" data-step="0" aria-current="step">
+              <span class="ef-node-num">01</span>
+              <span class="ef-node-check" aria-hidden="true">✓</span>
+              <span class="ef-node-icon" aria-hidden="true">
+                <!-- Dataset Logo SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
+                  <path d="M4.5 5.5v5.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5" />
+                  <path d="M4.5 11v5.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V11" />
+                </svg>
+              </span>
+              <span class="ef-node-label">Collect &amp; Build Dataset</span>
+              <span class="ef-node-progress" aria-hidden="true"><span class="ef-node-progress-bar"></span></span>
+            </button>
+
+            <div class="ef-connector" data-connector="0" aria-hidden="true"><div class="ef-connector-line"></div></div>
+
+            <button type="button" class="ef-node" data-step="1">
+              <span class="ef-node-num">02</span>
+              <span class="ef-node-check" aria-hidden="true">✓</span>
+              <span class="ef-node-icon" aria-hidden="true">
+                <!-- Policy Model Logo SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="7" r="2" />
+                  <circle cx="5" cy="17" r="2" />
+                  <circle cx="12" cy="5" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="12" cy="19" r="2" />
+                  <circle cx="19" cy="12" r="2.2" />
+                  <path d="M7 7l3-1.4M7 7.8l3.2 3.2M7 16.2l3.2-3.2M7 17l3 1.4M13.8 6.1L17.2 10.6M14 12h2.8M13.8 17.9l3.4-4.5" />
+                </svg>
+              </span>
+              <span class="ef-node-label">Download &amp; Train Policy</span>
+              <span class="ef-node-progress" aria-hidden="true"><span class="ef-node-progress-bar"></span></span>
+            </button>
+
+            <div class="ef-connector" data-connector="1" aria-hidden="true"><div class="ef-connector-line"></div></div>
+
+            <button type="button" class="ef-node" data-step="2">
+              <span class="ef-node-num">03</span>
+              <span class="ef-node-check" aria-hidden="true">✓</span>
+              <span class="ef-node-icon" aria-hidden="true">
+                <!-- Form / Submission Logo SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
+                  <path d="M14 3l5 5v4" />
+                  <path d="M9 10h6M9 14h3" />
+                  <path d="M14.5 18.5l6.5-3-2.5 6.5-1.3-2.2-2.7-1.3z" />
+                </svg>
+              </span>
+              <span class="ef-node-label">Submit Info Form</span>
+              <span class="ef-node-progress" aria-hidden="true"><span class="ef-node-progress-bar"></span></span>
+            </button>
+
+            <div class="ef-connector" data-connector="2" aria-hidden="true"><div class="ef-connector-line"></div></div>
+
+            <button type="button" class="ef-node" data-step="3">
+              <span class="ef-node-num">04</span>
+              <span class="ef-node-check" aria-hidden="true">✓</span>
+              <span class="ef-node-icon" aria-hidden="true">
+                <!-- Robot / Evaluation Scene Logo SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20h10" />
+                  <path d="M7 20l2-6 5-5 4 2" />
+                  <circle cx="9" cy="14" r="1.6" />
+                  <circle cx="14" cy="9" r="1.6" />
+                  <path d="M18 11l2.2-1.2M18 11l1.2 2.4" />
+                  <path d="M17 4h3v3M4 7V4h3" />
+                </svg>
+              </span>
+              <span class="ef-node-label">Real-world Rollout</span>
+              <span class="ef-node-progress" aria-hidden="true"><span class="ef-node-progress-bar"></span></span>
+            </button>
+
+            <div class="ef-connector" data-connector="3" aria-hidden="true"><div class="ef-connector-line"></div></div>
+
+            <button type="button" class="ef-node" data-step="4">
+              <span class="ef-node-num">05</span>
+              <span class="ef-node-check" aria-hidden="true">✓</span>
+              <span class="ef-node-icon" aria-hidden="true">
+                <!-- Email + Cloud Logo SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 11a4 4 0 0 1 7.6-1.7A3 3 0 1 1 16.5 14H7a3 3 0 0 1 0-6z" />
+                  <rect x="4" y="14.5" width="11" height="7" rx="1.5" />
+                  <path d="M4.5 15.2l5 3.6 5-3.6" />
+                </svg>
+              </span>
+              <span class="ef-node-label">Receive Scores</span>
+              <span class="ef-node-progress" aria-hidden="true"><span class="ef-node-progress-bar"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ef-stages">
+          <!-- Stage 1: Data Collection & Dataset Construction -->
+          <div class="ef-stage is-active" data-stage="0">
+            <div class="ef-stage-head">
+              <div class="ef-stage-title-row">
+                <span class="ef-stage-pill">Step 01</span>
+                <h4>Data Collection &amp; Dataset Construction</h4>
+              </div>
+              <p class="ef-stage-desc">Synchronized multi-view demonstrations are recorded in the physical arena and curated into the RoCo Challenge Dataset.</p>
+            </div>
+            <div class="ef-s1-grid">
+              <div class="ef-video-shell">
+                <span class="ef-rec-badge"><span class="ef-rec-dot" aria-hidden="true"></span>REC · Real-world Collection</span>
+                <video id="eval-data-video" muted loop playsinline preload="metadata">
+                  <source src="video/data_env.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="ef-video-toggle" id="ef-video-toggle" aria-label="Toggle data collection video playback">❚❚ Pause Video</button>
+              </div>
+
+              <div class="ef-stream" aria-hidden="true">
+                <div class="ef-stream-track">
+                  <span class="ef-stream-packet"></span>
+                  <span class="ef-stream-packet"></span>
+                  <span class="ef-stream-packet"></span>
+                </div>
+                <span class="ef-stream-label">Packaging Data</span>
+              </div>
+
+              <div class="ef-dataset-card">
+                <div class="ef-logo-orb" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <ellipse cx="18" cy="8.5" rx="11.5" ry="4.5" stroke="#6ee7d8" stroke-width="2" fill="rgba(74,112,239,0.22)" />
+                    <path d="M6.5 8.5v9c0 2.5 5.15 4.5 11.5 4.5s11.5-2 11.5-4.5v-9" stroke="#6ee7d8" stroke-width="2" />
+                    <path d="M6.5 17.5v9c0 2.5 5.15 4.5 11.5 4.5s11.5-2 11.5-4.5v-9" stroke="#4a70ef" stroke-width="2" />
+                    <circle cx="13" cy="14" r="1.4" fill="#6ee7d8" />
+                    <circle cx="13" cy="23" r="1.4" fill="#6ee7d8" />
+                  </svg>
+                </div>
+                <h5 class="ef-card-title">RoCo Challenge Dataset</h5>
+                <p class="ef-card-sub">Multi-Modal Physical &amp; Sim Benchmark</p>
+                <div class="ef-chip-grid">
+                  <span class="ef-chip">RGB-D · 3 Views</span>
+                  <span class="ef-chip">Joint &amp; Pose</span>
+                  <span class="ef-chip">717k+ Frames</span>
+                  <span class="ef-chip">Hugging Face</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2: Download Dataset & Train Custom Policy -->
+          <div class="ef-stage" data-stage="1">
+            <div class="ef-stage-head">
+              <div class="ef-stage-title-row">
+                <span class="ef-stage-pill">Step 02</span>
+                <h4>Download Dataset &amp; Train Custom Policy</h4>
+              </div>
+              <p class="ef-stage-desc">Researchers pull the open dataset to train and validate custom visuomotor policies on their own compute cluster.</p>
+            </div>
+            <div class="ef-s2-grid">
+              <div class="ef-mini-card">
+                <div class="ef-logo-orb" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <ellipse cx="18" cy="8.5" rx="11" ry="4.2" stroke="#6ee7d8" stroke-width="2" fill="rgba(74,112,239,0.22)" />
+                    <path d="M7 8.5v9c0 2.3 4.9 4.2 11 4.2s11-1.9 11-4.2v-9" stroke="#6ee7d8" stroke-width="2" />
+                    <path d="M7 17.5v9c0 2.3 4.9 4.2 11 4.2s11-1.9 11-4.2v-9" stroke="#4a70ef" stroke-width="2" />
+                  </svg>
+                </div>
+                <h5 class="ef-card-title">RoCo Dataset</h5>
+                <p class="ef-card-sub">2.3 TB · HF Hub</p>
+              </div>
+
+              <div class="ef-stream" aria-hidden="true">
+                <div class="ef-stream-track">
+                  <span class="ef-stream-packet"></span>
+                  <span class="ef-stream-packet"></span>
+                  <span class="ef-stream-packet"></span>
+                </div>
+                <span class="ef-stream-label">Download</span>
+              </div>
+
+              <div class="ef-train-card">
+                <div class="ef-train-top">
+                  <span>Training Workstation</span>
+                  <span class="ef-gpu-tag"><span class="ef-badge-dot" aria-hidden="true"></span>GPU Active</span>
+                </div>
+                <div class="ef-loss-box">
+                  <svg class="ef-loss-svg" viewBox="0 0 240 88" aria-label="Training loss curve">
+                    <defs>
+                      <linearGradient id="ef-loss-grad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6ee7d8" stop-opacity="0.34" />
+                        <stop offset="100%" stop-color="#4a70ef" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="12" y1="18" x2="228" y2="18" stroke="rgba(43,54,104,0.55)" stroke-dasharray="3 4" />
+                    <line x1="12" y1="44" x2="228" y2="44" stroke="rgba(43,54,104,0.55)" stroke-dasharray="3 4" />
+                    <line x1="12" y1="70" x2="228" y2="70" stroke="rgba(43,54,104,0.75)" />
+                    <path class="ef-loss-area" d="M16 14 C 46 20, 62 42, 92 50 C 122 58, 152 63, 186 66 C 204 67.5, 214 68, 224 68.5 L 224 76 L 16 76 Z" fill="url(#ef-loss-grad)" />
+                    <path class="ef-loss-path" d="M16 14 C 46 20, 62 42, 92 50 C 122 58, 152 63, 186 66 C 204 67.5, 214 68, 224 68.5" />
+                    <circle class="ef-loss-dot" cx="224" cy="68.5" r="4" />
+                  </svg>
+                </div>
+                <div class="ef-train-meta">
+                  <span id="ef-train-epoch">Epoch 120 / 200</span>
+                  <strong id="ef-train-loss">Loss 0.042</strong>
+                </div>
+                <div class="ef-bar-track" aria-hidden="true">
+                  <div class="ef-bar-fill" id="ef-train-bar"></div>
+                </div>
+              </div>
+
+              <div class="ef-stream" aria-hidden="true">
+                <div class="ef-stream-track">
+                  <span class="ef-stream-packet"></span>
+                  <span class="ef-stream-packet"></span>
+                </div>
+                <span class="ef-stream-label">Export</span>
+              </div>
+
+              <div class="ef-mini-card is-accent">
+                <div class="ef-logo-orb" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <circle cx="8" cy="11" r="3" stroke="#6ee7d8" stroke-width="2" fill="rgba(74,112,239,0.28)" />
+                    <circle cx="8" cy="25" r="3" stroke="#6ee7d8" stroke-width="2" fill="rgba(74,112,239,0.28)" />
+                    <circle cx="18" cy="8" r="2.8" stroke="#4a70ef" stroke-width="2" fill="rgba(110,231,216,0.2)" />
+                    <circle cx="18" cy="18" r="2.8" stroke="#6ee7d8" stroke-width="2" fill="rgba(110,231,216,0.25)" />
+                    <circle cx="18" cy="28" r="2.8" stroke="#4a70ef" stroke-width="2" fill="rgba(110,231,216,0.2)" />
+                    <circle cx="28" cy="18" r="3.4" stroke="#6ee7d8" stroke-width="2.2" fill="rgba(74,112,239,0.35)" />
+                    <path d="M11 10.5L15.3 8.8M11 12.2l4.6 4.4M11 23.8l4.6-4.4M11 25.5l4.3 1.7M20.5 9.8l5 5.6M20.8 18h3.8M20.5 26.2l5-5.6" stroke="#a9beff" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <h5 class="ef-card-title">Custom Policy Model</h5>
+                <div class="ef-arch-row">
+                  <span class="ef-arch-tag">DP</span>
+                  <span class="ef-arch-tag">ACT</span>
+                  <span class="ef-arch-tag">π0.5</span>
+                </div>
+                <span class="ef-ckpt-pill">policy_weights.ckpt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3: Fill & Submit Evaluation Form -->
+          <div class="ef-stage" data-stage="2">
+            <div class="ef-stage-head">
+              <div class="ef-stage-title-row">
+                <span class="ef-stage-pill">Step 03</span>
+                <h4>Fill &amp; Submit Evaluation Form</h4>
+              </div>
+              <p class="ef-stage-desc">Provide your model checkpoint link, inference repository, and setup notes using the submission form below.</p>
+            </div>
+            <div class="ef-s3-grid">
+              <div class="ef-mock-form" aria-label="Animated preview of the submission form">
+                <div class="ef-mock-bar">
+                  <span class="ef-mock-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span>Real-world Evaluation Questionnaire</span>
+                </div>
+                <div class="ef-mock-grid">
+                  <div class="ef-mock-field">
+                    <span class="ef-mock-label">Name *</span>
+                    <div class="ef-mock-input" data-mock-field="name"></div>
+                  </div>
+                  <div class="ef-mock-field">
+                    <span class="ef-mock-label">Email *</span>
+                    <div class="ef-mock-input" data-mock-field="email"></div>
+                  </div>
+                  <div class="ef-mock-field">
+                    <span class="ef-mock-label">Institution</span>
+                    <div class="ef-mock-input" data-mock-field="institution"></div>
+                  </div>
+                  <div class="ef-mock-field">
+                    <span class="ef-mock-label">Model weights link *</span>
+                    <div class="ef-mock-input" data-mock-field="weights"></div>
+                  </div>
+                  <div class="ef-mock-field is-full">
+                    <span class="ef-mock-label">Project code + README *</span>
+                    <div class="ef-mock-input" data-mock-field="code"></div>
+                  </div>
+                  <div class="ef-mock-field is-full">
+                    <span class="ef-mock-label">Notes</span>
+                    <div class="ef-mock-input" data-mock-field="notes"></div>
+                  </div>
+                </div>
+                <div class="ef-mock-footer">
+                  <span class="ef-mock-submit" id="ef-mock-submit">Submit Questionnaire</span>
+                  <a class="ef-jump-link" href="#contact-form" id="ef-jump-form">Jump to real form ↓</a>
+                </div>
+              </div>
+
+              <div class="ef-dispatch" id="ef-dispatch" aria-hidden="true">
+                <div class="ef-plane">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2L11 13" />
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </div>
+                <div class="ef-stream-track">
+                  <span class="ef-stream-packet"></span>
+                  <span class="ef-stream-packet"></span>
+                </div>
+                <span class="ef-stream-label">Dispatch</span>
+              </div>
+
+              <div class="ef-queue-card" id="ef-queue-card">
+                <div class="ef-logo-orb" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <rect x="7" y="6" width="22" height="24" rx="4" stroke="#6ee7d8" stroke-width="2" fill="rgba(74,112,239,0.22)" />
+                    <path d="M12 13h12M12 18h12M12 23h7" stroke="#ecf0ff" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="25" cy="24" r="5" fill="#0b1020" stroke="#6ee7d8" stroke-width="1.8" />
+                    <path d="M23 24l1.5 1.5L27.2 22.8" stroke="#6ee7d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h5 class="ef-card-title">Evaluation Queue</h5>
+                <p class="ef-card-sub">Automated verification &amp; scheduling</p>
+                <span class="ef-queue-status" id="ef-queue-status">Filling submission…</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4: Policy Deployment & Real-world Testing -->
+          <div class="ef-stage" data-stage="3">
+            <div class="ef-stage-head">
+              <div class="ef-stage-title-row">
+                <span class="ef-stage-pill">Step 04</span>
+                <h4>Policy Deployment &amp; Real-world Testing</h4>
+              </div>
+              <p class="ef-stage-desc">Our team downloads your weights, deploys the policy onto physical robots, and executes standardized trials across four scenes.</p>
+            </div>
+
+            <div class="ef-deploy-strip">
+              <div class="ef-deploy-chain">
+                <span class="ef-deploy-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <circle cx="6" cy="8" r="2" /><circle cx="6" cy="16" r="2" /><circle cx="18" cy="12" r="2.2" />
+                    <path d="M8 8.8l8 2.6M8 15.2l8-2.6" />
+                  </svg>
+                  Policy Model
+                </span>
+                <span class="ef-deploy-arrow" aria-hidden="true">→ Download &amp; Deploy →</span>
+                <span class="ef-deploy-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M4 20h10M7 20l2-6 5-5 4 2" />
+                    <circle cx="9" cy="14" r="1.5" /><circle cx="14" cy="9" r="1.5" />
+                  </svg>
+                  Physical Robot Arena
+                </span>
+              </div>
+              <div class="ef-telemetry">
+                <span class="ef-telemetry-text" id="ef-telemetry-text">Evaluating Episode 03/10 · Running Policy…</span>
+                <div class="ef-telemetry-bar" aria-hidden="true">
+                  <div class="ef-telemetry-fill" id="ef-telemetry-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ef-scene-grid">
+              <article class="ef-scene-card is-scanning" data-scene-idx="0">
+                <div class="scene-slot">
+                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_1.jpg" alt="Scene 1 Gearbox Assembly" /> -->
+                  <div class="scene-placeholder-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+                      <circle cx="12" cy="12" r="3.2" />
+                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
+                    </svg>
+                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
+                  </div>
+                  <div class="ef-scan-line" aria-hidden="true"></div>
+                </div>
+                <div class="ef-scene-meta">
+                  <span class="ef-scene-title">Scene 1 · Gearbox Assembly</span>
+                  <span class="ef-scene-state">Active</span>
+                </div>
+              </article>
+
+              <article class="ef-scene-card" data-scene-idx="1">
+                <div class="scene-slot">
+                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_2.jpg" alt="Scene 2 Partial State Resume" /> -->
+                  <div class="scene-placeholder-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+                      <circle cx="12" cy="12" r="3.2" />
+                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
+                    </svg>
+                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
+                  </div>
+                  <div class="ef-scan-line" aria-hidden="true"></div>
+                </div>
+                <div class="ef-scene-meta">
+                  <span class="ef-scene-title">Scene 2 · Partial State Resume</span>
+                  <span class="ef-scene-state">Queued</span>
+                </div>
+              </article>
+
+              <article class="ef-scene-card" data-scene-idx="2">
+                <div class="scene-slot">
+                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_3.jpg" alt="Scene 3 Error Recovery" /> -->
+                  <div class="scene-placeholder-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+                      <circle cx="12" cy="12" r="3.2" />
+                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
+                    </svg>
+                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
+                  </div>
+                  <div class="ef-scan-line" aria-hidden="true"></div>
+                </div>
+                <div class="ef-scene-meta">
+                  <span class="ef-scene-title">Scene 3 · Error Recovery</span>
+                  <span class="ef-scene-state">Queued</span>
+                </div>
+              </article>
+
+              <article class="ef-scene-card" data-scene-idx="3">
+                <div class="scene-slot">
+                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_4.jpg" alt="Scene 4 Industrial Taskboard" /> -->
+                  <div class="scene-placeholder-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+                      <circle cx="12" cy="12" r="3.2" />
+                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
+                    </svg>
+                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
+                  </div>
+                  <div class="ef-scan-line" aria-hidden="true"></div>
+                </div>
+                <div class="ef-scene-meta">
+                  <span class="ef-scene-title">Scene 4 · Industrial Taskboard</span>
+                  <span class="ef-scene-state">Queued</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Stage 5: Episode Scores Delivered via Email & Cloud Storage -->
+          <div class="ef-stage" data-stage="4">
+            <div class="ef-stage-head">
+              <div class="ef-stage-title-row">
+                <span class="ef-stage-pill">Step 05</span>
+                <h4>Episode Scores Delivered via Email &amp; Cloud Storage</h4>
+              </div>
+              <p class="ef-stage-desc">Per-episode evaluation scores are sent directly to your inbox while full rollout videos and logs sync to private cloud storage.</p>
+            </div>
+
+            <div class="ef-s5-layout">
+              <div class="ef-engine-row">
+                <div class="ef-engine-pill">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6ee7d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                    <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+                  </svg>
+                  Evaluation Scoring Engine
+                </div>
+                <svg class="ef-branch-svg" viewBox="0 0 520 36" aria-hidden="true">
+                  <path class="ef-branch-line" d="M260 0 V14 Q260 22 246 22 H130 Q116 22 116 36" />
+                  <path class="ef-branch-line" d="M260 0 V14 Q260 22 274 22 H390 Q404 22 404 36" />
+                  <path class="ef-branch-pulse" d="M260 0 V14 Q260 22 246 22 H130 Q116 22 116 36" />
+                  <path class="ef-branch-pulse" d="M260 0 V14 Q260 22 274 22 H390 Q404 22 404 36" />
+                </svg>
+              </div>
+
+              <div class="ef-s5-cards">
+                <!-- Email Notification Card -->
+                <div class="ef-delivery-card">
+                  <div class="ef-delivery-head">
+                    <div class="ef-delivery-brand">
+                      <span class="ef-delivery-icon" aria-hidden="true">
+                        <!-- Email Logo SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="5" width="18" height="14" rx="2.2" />
+                          <path d="M3.5 6.5L12 13l8.5-6.5" />
+                        </svg>
+                      </span>
+                      <div>
+                        <h5 class="ef-delivery-title">E-mail Report</h5>
+                        <p class="ef-delivery-sub">Automated Score Summary</p>
+                      </div>
+                    </div>
+                    <span class="ef-status-pill">Delivered</span>
+                  </div>
+
+                  <div class="ef-email-meta">
+                    <div><strong>To:</strong> researcher@lab.edu</div>
+                    <div><strong>Subject:</strong> RoCo Evaluation Scores</div>
+                  </div>
+
+                  <div class="ef-score-list" id="ef-score-list">
+                    <div class="ef-score-row" style="--score-pct: 92%">
+                      <span>Episode 01</span>
+                      <div class="ef-score-bar-bg"><div class="ef-score-bar-fg"></div></div>
+                      <span class="ef-score-val">0.92</span>
+                    </div>
+                    <div class="ef-score-row" style="--score-pct: 88%">
+                      <span>Episode 02</span>
+                      <div class="ef-score-bar-bg"><div class="ef-score-bar-fg"></div></div>
+                      <span class="ef-score-val">0.88</span>
+                    </div>
+                    <div class="ef-score-row" style="--score-pct: 95%">
+                      <span>Episode 03</span>
+                      <div class="ef-score-bar-bg"><div class="ef-score-bar-fg"></div></div>
+                      <span class="ef-score-val">0.95</span>
+                    </div>
+                    <div class="ef-score-row" style="--score-pct: 90%">
+                      <span>Episode 04</span>
+                      <div class="ef-score-bar-bg"><div class="ef-score-bar-fg"></div></div>
+                      <span class="ef-score-val">0.90</span>
+                    </div>
+                  </div>
+
+                  <div class="ef-summary-row">
+                    <span style="color: var(--muted);">Overall Real-world Benchmark</span>
+                    <span class="ef-avg-badge">Avg Score: 0.913</span>
+                  </div>
+                </div>
+
+                <!-- Cloud Storage Card -->
+                <div class="ef-delivery-card is-cloud">
+                  <div class="ef-delivery-head">
+                    <div class="ef-delivery-brand">
+                      <span class="ef-delivery-icon" aria-hidden="true">
+                        <!-- Cloud Storage Logo SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M6.5 19h11a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.7 9.5 4.2 4.2 0 0 0 6.5 19z" />
+                          <path d="M12 11.5v5M9.8 14.3L12 16.5l2.2-2.2" />
+                        </svg>
+                      </span>
+                      <div>
+                        <h5 class="ef-delivery-title">Cloud Storage Archive</h5>
+                        <p class="ef-delivery-sub">/roco-eval/submissions/rc-2026/</p>
+                      </div>
+                    </div>
+                    <span class="ef-status-pill">Synced</span>
+                  </div>
+
+                  <div class="ef-cloud-list" id="ef-cloud-list">
+                    <div class="ef-cloud-file">
+                      <span class="ef-cloud-name"><span class="ef-cloud-check" aria-hidden="true">✓</span>episode_scores.json</span>
+                      <span class="ef-cloud-size">14 KB</span>
+                    </div>
+                    <div class="ef-cloud-file">
+                      <span class="ef-cloud-name"><span class="ef-cloud-check" aria-hidden="true">✓</span>rollout_videos/ep01-ep10.mp4</span>
+                      <span class="ef-cloud-size">428 MB</span>
+                    </div>
+                    <div class="ef-cloud-file">
+                      <span class="ef-cloud-name"><span class="ef-cloud-check" aria-hidden="true">✓</span>eval_summary.csv</span>
+                      <span class="ef-cloud-size">6 KB</span>
+                    </div>
+                  </div>
+
+                  <div class="ef-summary-row">
+                    <span class="ef-status-pill">Synced · Private Share Link Sent</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="contact-card">
         <form id="contact-form" action="https://formsubmit.co/rocochallenge@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="RoCo Challenge real-world evaluation submission" />
@@ -641,6 +2554,421 @@
       }
     });
     updateContactFallback();
+
+    // Animated Real-world Evaluation Workflow controller
+    (() => {
+      const root = document.getElementById('eval-flow');
+      if (!root) return;
+
+      const STAGE_DURATIONS = [8500, 6000, 7000, 6500, 6500];
+      const prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+
+      const nodes = [...root.querySelectorAll('.ef-node')];
+      const connectors = [...root.querySelectorAll('.ef-connector')];
+      const stages = [...root.querySelectorAll('.ef-stage')];
+      const counterEl = document.getElementById('ef-step-counter');
+      const prevBtn = document.getElementById('ef-prev');
+      const toggleBtn = document.getElementById('ef-toggle');
+      const nextBtn = document.getElementById('ef-next');
+
+      const dataVideo = document.getElementById('eval-data-video');
+      const videoToggleBtn = document.getElementById('ef-video-toggle');
+
+      const trainEpochEl = document.getElementById('ef-train-epoch');
+      const trainLossEl = document.getElementById('ef-train-loss');
+      const trainBarEl = document.getElementById('ef-train-bar');
+
+      const mockFields = {
+        name: root.querySelector('[data-mock-field="name"]'),
+        email: root.querySelector('[data-mock-field="email"]'),
+        institution: root.querySelector('[data-mock-field="institution"]'),
+        weights: root.querySelector('[data-mock-field="weights"]'),
+        code: root.querySelector('[data-mock-field="code"]'),
+        notes: root.querySelector('[data-mock-field="notes"]')
+      };
+      const mockSubmitBtn = document.getElementById('ef-mock-submit');
+      const dispatchEl = document.getElementById('ef-dispatch');
+      const queueCard = document.getElementById('ef-queue-card');
+      const queueStatus = document.getElementById('ef-queue-status');
+      const jumpFormLink = document.getElementById('ef-jump-form');
+
+      const sceneCards = [...root.querySelectorAll('.ef-scene-card')];
+      const telemetryText = document.getElementById('ef-telemetry-text');
+      const telemetryFill = document.getElementById('ef-telemetry-fill');
+
+      const scoreRows = [...root.querySelectorAll('#ef-score-list .ef-score-row')];
+      const cloudFiles = [...root.querySelectorAll('#ef-cloud-list .ef-cloud-file')];
+
+      let currentStep = 0;
+      let userPaused = prefersReducedMotion;
+      let inView = false;
+      let userPausedVideo = false;
+      let advanceTimer = null;
+      let timerStartedAt = 0;
+      let remainingMs = STAGE_DURATIONS[0];
+      const stageTimeouts = [];
+      const stageIntervals = [];
+
+      const clearStageTimers = () => {
+        while (stageTimeouts.length) clearTimeout(stageTimeouts.pop());
+        while (stageIntervals.length) clearInterval(stageIntervals.pop());
+      };
+
+      const addTimeout = (fn, delay) => {
+        const id = setTimeout(fn, delay);
+        stageTimeouts.push(id);
+        return id;
+      };
+
+      const addInterval = (fn, delay) => {
+        const id = setInterval(fn, delay);
+        stageIntervals.push(id);
+        return id;
+      };
+
+      const isAutoPlaying = () => !userPaused && inView;
+
+      const updatePlaybackUI = () => {
+        const playing = isAutoPlaying();
+        root.classList.toggle('is-paused', !playing);
+        toggleBtn.textContent = userPaused ? '▶ Play' : '❚❚ Pause';
+        toggleBtn.setAttribute('aria-pressed', String(userPaused));
+        toggleBtn.setAttribute('aria-label', userPaused ? 'Play automatic workflow' : 'Pause automatic playback');
+      };
+
+      const syncVideo = () => {
+        if (!dataVideo) return;
+        const shouldPlay = currentStep === 0 && inView && !userPausedVideo && !prefersReducedMotion;
+        if (shouldPlay) {
+          dataVideo.play().catch(() => {});
+          if (videoToggleBtn) videoToggleBtn.textContent = '❚❚ Pause Video';
+        } else {
+          dataVideo.pause();
+          if (videoToggleBtn) videoToggleBtn.textContent = '▶ Play Video';
+        }
+      };
+
+      const pauseAdvance = () => {
+        if (advanceTimer) {
+          clearTimeout(advanceTimer);
+          advanceTimer = null;
+          remainingMs = Math.max(250, remainingMs - (Date.now() - timerStartedAt));
+        }
+      };
+
+      const scheduleAdvance = (durationMs) => {
+        if (advanceTimer) {
+          clearTimeout(advanceTimer);
+          advanceTimer = null;
+        }
+        remainingMs = durationMs;
+        if (isAutoPlaying()) {
+          timerStartedAt = Date.now();
+          advanceTimer = setTimeout(() => {
+            advanceTimer = null;
+            goToStep((currentStep + 1) % stages.length);
+          }, remainingMs);
+        }
+      };
+
+      const resumeAdvance = () => {
+        if (isAutoPlaying() && !advanceTimer) {
+          timerStartedAt = Date.now();
+          advanceTimer = setTimeout(() => {
+            advanceTimer = null;
+            goToStep((currentStep + 1) % stages.length);
+          }, remainingMs);
+        }
+      };
+
+      const runStage2 = () => {
+        if (!trainEpochEl || !trainLossEl || !trainBarEl) return;
+        if (prefersReducedMotion) {
+          trainEpochEl.textContent = 'Epoch 120 / 200';
+          trainLossEl.textContent = 'Loss 0.042';
+          trainBarEl.style.width = '60%';
+          return;
+        }
+        let tick = 0;
+        const totalTicks = 28;
+        trainEpochEl.textContent = 'Epoch 10 / 200';
+        trainLossEl.textContent = 'Loss 0.640';
+        trainBarEl.style.width = '5%';
+
+        addInterval(() => {
+          tick += 1;
+          const progress = Math.min(1, tick / totalTicks);
+          const epoch = Math.round(10 + progress * 190);
+          const loss = (0.042 + 0.598 * Math.pow(1 - progress, 2.3)).toFixed(3);
+          trainEpochEl.textContent = `Epoch ${epoch} / 200`;
+          trainLossEl.textContent = `Loss ${loss}`;
+          trainBarEl.style.width = `${Math.round(5 + progress * 95)}%`;
+          if (tick >= totalTicks) {
+            clearStageTimers();
+          }
+        }, 145);
+      };
+
+      const runStage3 = () => {
+        const entries = [
+          ['name', 'Alex Chen'],
+          ['email', 'alex@robotics-lab.edu'],
+          ['institution', 'Robotics Research Lab'],
+          ['weights', 'https://hf.co/lab/roco-policy'],
+          ['code', 'https://github.com/lab/roco-eval'],
+          ['notes', 'R1 Pro · 30Hz RGB-D inference']
+        ];
+
+        Object.values(mockFields).forEach((el) => {
+          if (!el) return;
+          el.textContent = '';
+          el.classList.remove('is-typing');
+        });
+        if (mockSubmitBtn) {
+          mockSubmitBtn.textContent = 'Submit Questionnaire';
+          mockSubmitBtn.classList.remove('is-pressed', 'is-sent');
+        }
+        if (dispatchEl) dispatchEl.classList.remove('is-flying');
+        if (queueCard) queueCard.classList.remove('is-queued');
+        if (queueStatus) queueStatus.textContent = 'Filling submission…';
+
+        if (prefersReducedMotion) {
+          entries.forEach(([key, val]) => {
+            if (mockFields[key]) mockFields[key].textContent = val;
+          });
+          if (mockSubmitBtn) {
+            mockSubmitBtn.textContent = 'Submitted ✓';
+            mockSubmitBtn.classList.add('is-sent');
+          }
+          if (dispatchEl) dispatchEl.classList.add('is-flying');
+          if (queueCard) queueCard.classList.add('is-queued');
+          if (queueStatus) queueStatus.textContent = 'Queued · #RC-2026';
+          return;
+        }
+
+        let fieldIndex = 0;
+        let charIndex = 0;
+
+        const typeNext = () => {
+          if (fieldIndex >= entries.length) {
+            if (mockSubmitBtn) mockSubmitBtn.classList.add('is-pressed');
+            addTimeout(() => {
+              if (mockSubmitBtn) {
+                mockSubmitBtn.classList.remove('is-pressed');
+                mockSubmitBtn.classList.add('is-sent');
+                mockSubmitBtn.textContent = 'Submitted ✓';
+              }
+              if (dispatchEl) dispatchEl.classList.add('is-flying');
+              if (queueStatus) queueStatus.textContent = 'Transferring package…';
+            }, 340);
+            addTimeout(() => {
+              if (queueCard) queueCard.classList.add('is-queued');
+              if (queueStatus) queueStatus.textContent = 'Queued · #RC-2026';
+            }, 860);
+            return;
+          }
+
+          const [key, fullText] = entries[fieldIndex];
+          const el = mockFields[key];
+          if (!el) {
+            fieldIndex += 1;
+            typeNext();
+            return;
+          }
+
+          el.classList.add('is-typing');
+          charIndex = Math.min(fullText.length, charIndex + 2);
+          el.textContent = fullText.slice(0, charIndex);
+
+          if (charIndex < fullText.length) {
+            addTimeout(typeNext, 42);
+          } else {
+            el.classList.remove('is-typing');
+            fieldIndex += 1;
+            charIndex = 0;
+            addTimeout(typeNext, 130);
+          }
+        };
+
+        addTimeout(typeNext, 260);
+      };
+
+      const runStage4 = () => {
+        const telemetrySteps = [
+          { text: 'Evaluating Episode 03/10 · Running Policy…', pct: '28%' },
+          { text: 'Evaluating Episode 05/10 · Partial Resume…', pct: '54%' },
+          { text: 'Evaluating Episode 08/10 · Error Recovery…', pct: '78%' },
+          { text: 'Evaluating Episode 10/10 · Taskboard Eval…', pct: '100%' }
+        ];
+
+        const activateScene = (activeIdx) => {
+          sceneCards.forEach((card, idx) => {
+            card.classList.toggle('is-scanning', idx === activeIdx);
+            const stateEl = card.querySelector('.ef-scene-state');
+            if (stateEl) {
+              stateEl.textContent = idx === activeIdx ? 'Running' : idx < activeIdx ? 'Done' : 'Queued';
+            }
+          });
+          const item = telemetrySteps[activeIdx] || telemetrySteps[0];
+          if (telemetryText) telemetryText.textContent = item.text;
+          if (telemetryFill) telemetryFill.style.width = item.pct;
+        };
+
+        activateScene(0);
+        if (prefersReducedMotion) return;
+
+        [1, 2, 3].forEach((sceneIdx) => {
+          addTimeout(() => activateScene(sceneIdx), sceneIdx * 1450);
+        });
+      };
+
+      const runStage5 = () => {
+        scoreRows.forEach((row) => row.classList.remove('is-revealed'));
+        cloudFiles.forEach((file) => file.classList.remove('is-synced'));
+
+        if (prefersReducedMotion) {
+          scoreRows.forEach((row) => row.classList.add('is-revealed'));
+          cloudFiles.forEach((file) => file.classList.add('is-synced'));
+          return;
+        }
+
+        scoreRows.forEach((row, idx) => {
+          addTimeout(() => row.classList.add('is-revealed'), 380 + idx * 520);
+        });
+        cloudFiles.forEach((file, idx) => {
+          addTimeout(() => file.classList.add('is-synced'), 620 + idx * 620);
+        });
+      };
+
+      const goToStep = (stepIdx) => {
+        clearStageTimers();
+        currentStep = stepIdx;
+        const durationMs = STAGE_DURATIONS[currentStep];
+
+        if (counterEl) counterEl.textContent = `Step ${currentStep + 1} / ${stages.length}`;
+
+        nodes.forEach((node, idx) => {
+          const isActive = idx === currentStep;
+          const isDone = idx < currentStep;
+          node.classList.toggle('is-active', isActive);
+          node.classList.toggle('is-done', isDone);
+          if (isActive) {
+            node.setAttribute('aria-current', 'step');
+            node.style.setProperty('--ef-duration', `${durationMs}ms`);
+            const bar = node.querySelector('.ef-node-progress-bar');
+            if (bar) {
+              bar.style.animation = 'none';
+              void bar.offsetWidth;
+              bar.style.animation = '';
+            }
+          } else {
+            node.removeAttribute('aria-current');
+          }
+        });
+
+        connectors.forEach((conn, idx) => {
+          conn.classList.toggle('is-lit', idx < currentStep);
+        });
+
+        stages.forEach((stage, idx) => {
+          const isActive = idx === currentStep;
+          stage.classList.remove('is-active');
+          if (isActive) {
+            void stage.offsetWidth;
+            stage.classList.add('is-active');
+          }
+        });
+
+        syncVideo();
+        if (currentStep === 1) runStage2();
+        else if (currentStep === 2) runStage3();
+        else if (currentStep === 3) runStage4();
+        else if (currentStep === 4) runStage5();
+
+        updatePlaybackUI();
+        scheduleAdvance(durationMs);
+      };
+
+      nodes.forEach((node, idx) => {
+        node.addEventListener('click', () => goToStep(idx));
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goToStep((currentStep - 1 + stages.length) % stages.length);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goToStep((currentStep + 1) % stages.length);
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          userPaused = !userPaused;
+          if (userPaused) pauseAdvance();
+          else resumeAdvance();
+          updatePlaybackUI();
+        });
+      }
+
+      const toggleVideoPlayback = () => {
+        if (!dataVideo) return;
+        if (dataVideo.paused) {
+          userPausedVideo = false;
+          dataVideo.play().catch(() => {});
+          if (videoToggleBtn) videoToggleBtn.textContent = '❚❚ Pause Video';
+        } else {
+          userPausedVideo = true;
+          dataVideo.pause();
+          if (videoToggleBtn) videoToggleBtn.textContent = '▶ Play Video';
+        }
+      };
+
+      if (dataVideo) dataVideo.addEventListener('click', toggleVideoPlayback);
+      if (videoToggleBtn) videoToggleBtn.addEventListener('click', toggleVideoPlayback);
+
+      if (jumpFormLink) {
+        jumpFormLink.addEventListener('click', (event) => {
+          const targetForm = document.getElementById('contact-form');
+          if (!targetForm) return;
+          event.preventDefault();
+          targetForm.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+          const nameInput = document.getElementById('contact-name');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        });
+      }
+
+      const contactSection = document.getElementById('contact') || root;
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              inView = entry.isIntersecting;
+              if (inView) {
+                updatePlaybackUI();
+                syncVideo();
+                resumeAdvance();
+              } else {
+                pauseAdvance();
+                updatePlaybackUI();
+                syncVideo();
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        observer.observe(contactSection);
+      } else {
+        inView = true;
+      }
+
+      goToStep(0);
+    })();
 
   </script>
 </body>
