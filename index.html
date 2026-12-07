@@ -37,10 +37,10 @@
     .menu { display: flex; gap: 20px; font-size: 14px; }
 
     /* Hero */
-    .hero { padding: 100px 0 60px; text-align: center; background: radial-gradient(circle at 50% 0%, #1e2d63 0%, var(--bg) 70%); }
+    .hero { padding: 92px 0 64px; text-align: center; background: radial-gradient(circle at 50% 0%, #1e2d63 0%, var(--bg) 70%); border-bottom: 1px solid var(--line); }
     .pill { display: inline-block; padding: 6px 14px; border-radius: 99px; background: rgba(74, 112, 239, 0.15); border: 1px solid var(--accent); color: var(--accent-2); font-size: 12px; font-weight: 600; margin-bottom: 20px; }
     h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 24px; font-weight: 800; }
-    .subtitle { max-width: 700px; margin: 0 auto 32px; color: var(--muted); font-size: 19px; }
+    .subtitle { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 19px; }
     .cta { display: flex; justify-content: center; gap: 14px; }
     .btn { padding: 12px 24px; border-radius: 10px; font-weight: 600; transition: all 0.2s; font-size: 15px; border: none; cursor: pointer; }
     .btn.primary { background: var(--accent); color: white; box-shadow: 0 4px 15px rgba(74, 112, 239, 0.4); }
@@ -1450,7 +1450,7 @@
     .scene-slot {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       background:
         linear-gradient(rgba(74, 112, 239, 0.1) 1px, transparent 1px),
         linear-gradient(90deg, rgba(74, 112, 239, 0.1) 1px, transparent 1px),
@@ -1469,6 +1469,14 @@
       display: block;
       position: relative;
       z-index: 2;
+      transition: transform 0.45s ease;
+    }
+    .ef-scene-card:hover .scene-slot img,
+    .ef-scene-card.is-scanning .scene-slot img {
+      transform: scale(1.03);
+    }
+    .scene-slot img.is-r1lite {
+      object-position: center 72%;
     }
     .scene-slot:has(img) .scene-placeholder-inner {
       display: none;
@@ -1838,6 +1846,457 @@
       .ef-telemetry { margin-left: 0; width: 100%; justify-content: space-between; }
     }
 
+    /* Tasks & Hugging Face Dataset Section */
+    .section-lead {
+      max-width: 740px;
+      margin: -24px auto 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .hf-repo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(74, 112, 239, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 92% 100%, rgba(110, 231, 216, 0.1) 0%, transparent 44%),
+        var(--card-dark);
+      border: 1px solid rgba(74, 112, 239, 0.5);
+      box-shadow: 0 14px 36px rgba(4, 8, 22, 0.36);
+    }
+    .hf-repo-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 520px;
+      min-width: 0;
+    }
+    .hf-repo-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hf-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(255, 210, 30, 0.12);
+      border: 1px solid rgba(255, 210, 30, 0.36);
+      color: #ffe27a;
+    }
+    .hf-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(110, 231, 216, 0.1);
+      border: 1px solid rgba(110, 231, 216, 0.3);
+      color: var(--accent-2);
+    }
+    .hf-repo-title {
+      margin: 0;
+      font-size: 19.5px;
+      font-weight: 800;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+    }
+    .hf-repo-title a { color: #fff; }
+    .hf-repo-title a:hover { color: var(--accent-2); text-decoration: none; }
+    .hf-repo-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .hf-repo-desc code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(11, 16, 32, 0.78);
+      border: 1px solid var(--line);
+      color: #d7e4ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .hf-repo-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .hf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #365be0);
+      border: 1px solid rgba(110, 231, 216, 0.42);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(74, 112, 239, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .hf-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(74, 112, 239, 0.5);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    /* 3-Column Detailed Task Cards */
+    .task-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 880px) {
+      .task-spec-grid { grid-template-columns: 1fr; }
+      .hf-repo-cta { align-items: flex-start; }
+    }
+    .task-spec-card {
+      background: linear-gradient(180deg, rgba(20, 27, 52, 0.96), rgba(14, 20, 40, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .task-spec-card:hover {
+      border-color: rgba(110, 231, 216, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(4, 8, 22, 0.38);
+    }
+    .task-spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .task-code-pill {
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: rgba(74, 112, 239, 0.2);
+      border: 1px solid rgba(74, 112, 239, 0.48);
+      color: var(--accent-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .task-count-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .task-spec-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .task-spec-card p {
+      margin: 0;
+      font-size: 13.4px;
+      color: var(--muted);
+      line-height: 1.58;
+      flex: 1;
+    }
+    .task-spec-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(43, 54, 104, 0.72);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .task-spec-meta div {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.45;
+    }
+    .task-spec-meta strong {
+      color: #d7e2ff;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .task-filter-jump {
+      margin-top: 2px;
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(110, 231, 216, 0.32);
+      background: rgba(110, 231, 216, 0.08);
+      color: var(--accent-2);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .task-filter-jump:hover {
+      background: rgba(110, 231, 216, 0.18);
+      border-color: var(--accent-2);
+    }
+    .task-eval-note {
+      margin: 0 0 24px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(20, 27, 52, 0.62);
+      border: 1px solid rgba(43, 54, 104, 0.78);
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+    .task-eval-note strong { color: var(--text); }
+
+    /* Hugging Face Settings Filter & Table */
+    .hf-table-card {
+      background: var(--card-dark);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(4, 8, 22, 0.32);
+    }
+    .hf-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: rgba(11, 16, 32, 0.62);
+      border-bottom: 1px solid var(--line);
+    }
+    .hf-filter-groups {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hf-filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(20, 27, 52, 0.9);
+      border: 1px solid rgba(43, 54, 104, 0.85);
+    }
+    .hf-filter-btn {
+      padding: 4px 8.5px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .hf-filter-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .hf-filter-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(74, 112, 239, 0.35);
+    }
+    .hf-filter-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hf-settings-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+    .hf-settings-table th,
+    .hf-settings-table td {
+      padding: 9px 5.5px;
+      border-bottom: 1px solid rgba(43, 54, 104, 0.68);
+      font-size: 11.8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .hf-settings-table th:first-child,
+    .hf-settings-table td:first-child {
+      padding-left: 14px;
+    }
+    .hf-settings-table th:last-child,
+    .hf-settings-table td:last-child {
+      padding-right: 14px;
+    }
+    .hf-settings-table th {
+      background: rgba(255, 255, 255, 0.035);
+      color: #c9d4f8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hf-settings-table tbody tr:last-child td { border-bottom: none; }
+    .hf-settings-table tbody tr:hover { background: rgba(74, 112, 239, 0.08); }
+    .hf-settings-table tbody tr.is-pending { opacity: 0.68; }
+    .hf-settings-table th.num,
+    .hf-settings-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hf-robot-cell {
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .hf-task-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .hf-task-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #dbe5ff;
+    }
+    .hf-variant-pill {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(178, 186, 218, 0.28);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hf-env-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .hf-env-pill.is-real {
+      background: rgba(110, 231, 216, 0.14);
+      border: 1px solid rgba(110, 231, 216, 0.38);
+      color: var(--accent-2);
+    }
+    .hf-env-pill.is-sim {
+      background: rgba(74, 112, 239, 0.18);
+      border: 1px solid rgba(74, 112, 239, 0.45);
+      color: #b8ccff;
+    }
+    .hf-format-text {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .hf-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(11, 16, 32, 0.76);
+      border: 1px solid rgba(74, 112, 239, 0.42);
+      color: var(--accent-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.7px;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .hf-link-pill:hover {
+      background: rgba(74, 112, 239, 0.25);
+      border-color: var(--accent-2);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Collapsible File Tree & Download Drawers */
+    .hf-drawers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .hf-drawer {
+      background: var(--card-dark);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .hf-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+      transition: background 0.18s ease;
+    }
+    .hf-drawer summary::-webkit-details-marker { display: none; }
+    .hf-drawer summary:hover { background: rgba(74, 112, 239, 0.1); }
+    .hf-drawer-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+    .hf-drawer[open] summary {
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 16, 32, 0.55);
+    }
+    .hf-drawer-body {
+      padding: 16px 18px;
+      background: #0c1226;
+    }
+    .hf-code-pre {
+      margin: 0;
+      max-height: 400px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #cfe0ff;
+      white-space: pre;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ef-badge-dot,
       .ef-connector::after,
@@ -1880,7 +2339,8 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#">RoCo Challenge</a>
       <div class="menu">
-        <a href="#dataset">Dataset</a>
+        <a href="#hf-dataset">Tasks &amp; Data</a>
+        <a href="#dataset">Visuals</a>
         <a href="#benchmark">Task Videos</a>
         <a href="#leaderboard">Leaderboard</a>
         <a href="#devkit">Docs</a>
@@ -1894,11 +2354,563 @@
       <span class="pill">AAAI 2026 / IJRR Submission Artifact</span>
       <h1>RoCo Challenge: Collaborative Gearbox Assembly</h1>
       <p class="subtitle">A real-and-simulation benchmark for human-centered robot collaboration with instruction following and error recovery.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025">Download Data</a>
-      </div>
     </div>
   </header>
+
+  <section id="hf-dataset">
+    <div class="wrap">
+      <h2>Benchmark Tasks &amp; Hugging Face Dataset</h2>
+      <p class="section-lead">Synchronized simulation and real-world demonstrations across four bimanual robot embodiments and three industrial assembly tasks, organized in a unified Hugging Face repository.</p>
+
+      <div class="hf-repo-banner">
+        <div class="hf-repo-main">
+          <div class="hf-repo-eyebrow">
+            <span class="hf-tag">🤗 Hugging Face Dataset</span>
+            <span class="hf-stat-pill">19 Settings</span>
+            <span class="hf-stat-pill">2,210 Episodes</span>
+            <span class="hf-stat-pill">3.11 TB</span>
+            <span class="hf-stat-pill">4 Robot Platforms</span>
+          </div>
+          <h3 class="hf-repo-title">
+            <a href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard" target="_blank" rel="noopener">rocochallenge1/roco-gearbox-taskboard</a>
+          </h3>
+          <p class="hf-repo-desc">
+            Unified layout: <code>&lt;robot&gt;/&lt;task&gt;/&lt;sim|real&gt;/&lt;format&gt;[/&lt;variant&gt;]/</code>.
+            Every setting directory is self-contained with a <code>SHA256SUMS.txt</code> checksum manifest, and <code>SOURCES.csv</code> at the repository root records the source repository and pinned revision of each subset.
+          </p>
+        </div>
+        <div class="hf-repo-cta">
+          <a class="hf-btn" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard" target="_blank" rel="noopener">Open on Hugging Face ↗</a>
+        </div>
+      </div>
+
+      <div class="task-spec-grid">
+        <article class="task-spec-card">
+          <div class="task-spec-top">
+            <span class="task-code-pill">gearbox_task1</span>
+            <span class="task-count-pill">8 settings · 1,163 eps</span>
+          </div>
+          <h3>Gearbox Assembly from Scratch</h3>
+          <p>Long-horizon bimanual planetary gearbox assembly starting from an empty planet carrier. The robot sequentially grasps and inserts three planetary gears onto the carrier pins under sub-millimeter tolerances (and completes sun &amp; ring gear mounting in full-sequence simulation).</p>
+          <div class="task-spec-meta">
+            <div><strong>Robots:</strong><span>Galaxea R1, R1 Lite, R1 Pro (Sim &amp; Real), Piper (Real)</span></div>
+            <div><strong>Modalities:</strong><span>3-view RGB-D (head + dual wrists), joint/EE state &amp; actions</span></div>
+            <div><strong>Formats:</strong><span>HDF5 / H5, Raw ROS H5, LeRobot v3 &amp; v2.1</span></div>
+          </div>
+          <button type="button" class="task-filter-jump" data-jump-task="gearbox_task1">Filter gearbox_task1 links ↓</button>
+        </article>
+
+        <article class="task-spec-card">
+          <div class="task-spec-top">
+            <span class="task-code-pill">gearbox_task3</span>
+            <span class="task-count-pill">5 settings · 764 eps</span>
+          </div>
+          <h3>Gearbox Error Detection &amp; Recovery</h3>
+          <p>Human-in-the-loop failure recovery starting from an anomalous state with an incorrectly placed gear. The policy must visually identify the misplaced gear, remove it from the carrier, and install the correct component onto the target pin to restore a valid assembly workflow.</p>
+          <div class="task-spec-meta">
+            <div><strong>Robots:</strong><span>Galaxea R1, R1 Lite, R1 Pro, Piper (Real-world)</span></div>
+            <div><strong>Modalities:</strong><span>Synchronized head &amp; dual-wrist RGB-D, dual-arm feedback</span></div>
+            <div><strong>Formats:</strong><span>H5, Raw ROS H5, LeRobot v3 &amp; v2.1</span></div>
+          </div>
+          <button type="button" class="task-filter-jump" data-jump-task="gearbox_task3">Filter gearbox_task3 links ↓</button>
+        </article>
+
+        <article class="task-spec-card">
+          <div class="task-spec-top">
+            <span class="task-code-pill">taskboard</span>
+            <span class="task-count-pill">6 settings · 283 eps</span>
+          </div>
+          <h3>Industrial Taskboard Manipulation</h3>
+          <p>Contact-rich sequential assembly on a standardized Industrial Board featuring 9 ordered component operations (P1–P9): 16&nbsp;mm rod, 20T &amp; 60T gears, 8&nbsp;mm bolt, pins, AA &amp; D batteries, USB-A, and HDMI connectors, including <code>full_success</code> (9/9) and <code>partial_success</code> (8/9) splits.</p>
+          <div class="task-spec-meta">
+            <div><strong>Robots:</strong><span>R1 Lite (Sim &amp; Real), R1 Pro (Sim), Piper (Real)</span></div>
+            <div><strong>Modalities:</strong><span>3-view RGB / RGB-D streams, 14–44D state &amp; dual-arm actions</span></div>
+            <div><strong>Formats:</strong><span>Self-contained LeRobot v3 &amp; LeRobot v2.1</span></div>
+          </div>
+          <button type="button" class="task-filter-jump" data-jump-task="taskboard">Filter taskboard links ↓</button>
+        </article>
+      </div>
+
+      <p class="task-eval-note">
+        <strong>Evaluation Benchmark Note:</strong> In addition to the three demonstration subsets above, the Gearbox evaluation protocol includes <strong>Task 2 (Resume from Partial State)</strong>, which evaluates zero-shot state recognition and continuation from intermediate human-handover states using policies trained on the released demonstrations.
+      </p>
+
+      <div class="hf-table-card" id="hf-settings-card">
+        <div class="hf-filter-bar">
+          <div class="hf-filter-groups">
+            <div class="hf-filter-group" role="group" aria-label="Filter by robot platform">
+              <button type="button" class="hf-filter-btn is-active" data-filter-robot="all">All Robots</button>
+              <button type="button" class="hf-filter-btn" data-filter-robot="R1">R1</button>
+              <button type="button" class="hf-filter-btn" data-filter-robot="R1 Lite">R1 Lite</button>
+              <button type="button" class="hf-filter-btn" data-filter-robot="R1 Pro">R1 Pro</button>
+              <button type="button" class="hf-filter-btn" data-filter-robot="Piper">Piper</button>
+            </div>
+            <div class="hf-filter-group" role="group" aria-label="Filter by task">
+              <button type="button" class="hf-filter-btn is-active" data-filter-task="all">All Tasks</button>
+              <button type="button" class="hf-filter-btn" data-filter-task="gearbox_task1">gearbox_task1</button>
+              <button type="button" class="hf-filter-btn" data-filter-task="gearbox_task3">gearbox_task3</button>
+              <button type="button" class="hf-filter-btn" data-filter-task="taskboard">taskboard</button>
+            </div>
+            <div class="hf-filter-group" role="group" aria-label="Filter by environment">
+              <button type="button" class="hf-filter-btn is-active" data-filter-env="all">All Env</button>
+              <button type="button" class="hf-filter-btn" data-filter-env="real">Real</button>
+              <button type="button" class="hf-filter-btn" data-filter-env="sim">Sim</button>
+            </div>
+          </div>
+          <span class="hf-filter-count" id="hf-filter-count">19 settings (+3 pending)</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hf-settings-table" aria-label="Hugging Face dataset subsets">
+            <thead>
+              <tr>
+                <th>Robot</th>
+                <th>Task / Variant</th>
+                <th>Env</th>
+                <th>Format</th>
+                <th class="num">Episodes</th>
+                <th class="num">Frames</th>
+                <th class="num">Hz</th>
+                <th class="num">Files</th>
+                <th class="num">Size (GB)</th>
+                <th>Hugging Face Subset</th>
+              </tr>
+            </thead>
+            <tbody id="hf-settings-tbody">
+              <tr data-robot="R1" data-task="gearbox_task1" data-env="sim">
+                <td class="hf-robot-cell">R1</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">HDF5</td>
+                <td class="num">191</td>
+                <td class="num">112,690</td>
+                <td class="num">20</td>
+                <td class="num">191</td>
+                <td class="num">181.77</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task1/sim/hdf5" target="_blank" rel="noopener">R1/gearbox_task1/sim/hdf5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1" data-task="gearbox_task1" data-env="real">
+                <td class="hf-robot-cell">R1</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">H5</td>
+                <td class="num">216</td>
+                <td class="num">237,324</td>
+                <td class="num">15</td>
+                <td class="num">216</td>
+                <td class="num">863.50</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task1/real/h5" target="_blank" rel="noopener">R1/gearbox_task1/real/h5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1" data-task="gearbox_task3" data-env="real">
+                <td class="hf-robot-cell">R1</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task3</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">H5</td>
+                <td class="num">220</td>
+                <td class="num">139,196</td>
+                <td class="num">15</td>
+                <td class="num">220</td>
+                <td class="num">510.28</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task3/real/h5" target="_blank" rel="noopener">R1/gearbox_task3/real/h5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Lite" data-task="gearbox_task1" data-env="sim">
+                <td class="hf-robot-cell">R1 Lite</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">HDF5</td>
+                <td class="num">110</td>
+                <td class="num">261,718</td>
+                <td class="num">20</td>
+                <td class="num">110</td>
+                <td class="num">422.16</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task1/sim/hdf5" target="_blank" rel="noopener">R1_Lite/gearbox_task1/sim/hdf5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Lite" data-task="gearbox_task1" data-env="real">
+                <td class="hf-robot-cell">R1 Lite</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">H5</td>
+                <td class="num">199</td>
+                <td class="num">124,077</td>
+                <td class="num">15</td>
+                <td class="num">199</td>
+                <td class="num">391.71</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task1/real/h5" target="_blank" rel="noopener">R1_Lite/gearbox_task1/real/h5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Lite" data-task="gearbox_task3" data-env="real">
+                <td class="hf-robot-cell">R1 Lite</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task3</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">H5</td>
+                <td class="num">199</td>
+                <td class="num">82,146</td>
+                <td class="num">15</td>
+                <td class="num">199</td>
+                <td class="num">266.01</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task3/real/h5" target="_blank" rel="noopener">R1_Lite/gearbox_task3/real/h5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Lite" data-task="taskboard" data-env="sim">
+                <td class="hf-robot-cell">R1 Lite</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span><span class="hf-variant-pill">full_success</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">58</td>
+                <td class="num">79,134</td>
+                <td class="num">10</td>
+                <td class="num">10</td>
+                <td class="num">0.41</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/sim/lerobot_v3/full_success" target="_blank" rel="noopener">R1_Lite/taskboard/sim/lerobot_v3/full_success/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Lite" data-task="taskboard" data-env="sim">
+                <td class="hf-robot-cell">R1 Lite</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span><span class="hf-variant-pill">partial_success</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">9</td>
+                <td class="num">12,637</td>
+                <td class="num">10</td>
+                <td class="num">10</td>
+                <td class="num">0.07</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/sim/lerobot_v3/partial_success" target="_blank" rel="noopener">R1_Lite/taskboard/sim/lerobot_v3/partial_success/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Lite" data-task="taskboard" data-env="real">
+                <td class="hf-robot-cell">R1 Lite</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">51</td>
+                <td class="num">144,570</td>
+                <td class="num">15</td>
+                <td class="num">19</td>
+                <td class="num">4.11</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/real/lerobot_v3" target="_blank" rel="noopener">R1_Lite/taskboard/real/lerobot_v3/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="gearbox_task1" data-env="sim">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">HDF5</td>
+                <td class="num">103</td>
+                <td class="num">267,258</td>
+                <td class="num">20</td>
+                <td class="num">103</td>
+                <td class="num">431.10</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/sim/hdf5" target="_blank" rel="noopener">R1_Pro/gearbox_task1/sim/hdf5/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="gearbox_task1" data-env="real">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">Raw ROS H5</td>
+                <td class="num">120</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">120</td>
+                <td class="num">11.00</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/real/h5_raw" target="_blank" rel="noopener">R1_Pro/gearbox_task1/real/h5_raw/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="gearbox_task1" data-env="real">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">120</td>
+                <td class="num">96,287</td>
+                <td class="num">15</td>
+                <td class="num">15</td>
+                <td class="num">1.52</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/real/lerobot_v3" target="_blank" rel="noopener">R1_Pro/gearbox_task1/real/lerobot_v3/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="gearbox_task3" data-env="real">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task3</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">Raw ROS H5</td>
+                <td class="num">120</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">120</td>
+                <td class="num">4.61</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task3/real/h5_raw" target="_blank" rel="noopener">R1_Pro/gearbox_task3/real/h5_raw/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="gearbox_task3" data-env="real">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task3</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">120</td>
+                <td class="num">38,668</td>
+                <td class="num">15</td>
+                <td class="num">11</td>
+                <td class="num">0.61</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task3/real/lerobot_v3" target="_blank" rel="noopener">R1_Pro/gearbox_task3/real/lerobot_v3/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="taskboard" data-env="sim">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span><span class="hf-variant-pill">full_success</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">50</td>
+                <td class="num">81,069</td>
+                <td class="num">10</td>
+                <td class="num">10</td>
+                <td class="num">0.36</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/taskboard/sim/lerobot_v3/full_success" target="_blank" rel="noopener">R1_Pro/taskboard/sim/lerobot_v3/full_success/ ↗</a></td>
+              </tr>
+              <tr data-robot="R1 Pro" data-task="taskboard" data-env="sim">
+                <td class="hf-robot-cell">R1 Pro</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span><span class="hf-variant-pill">partial_success</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">LeRobot v3</td>
+                <td class="num">13</td>
+                <td class="num">21,537</td>
+                <td class="num">10</td>
+                <td class="num">10</td>
+                <td class="num">0.10</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/taskboard/sim/lerobot_v3/partial_success" target="_blank" rel="noopener">R1_Pro/taskboard/sim/lerobot_v3/partial_success/ ↗</a></td>
+              </tr>
+              <tr data-robot="Piper" data-task="gearbox_task1" data-env="real">
+                <td class="hf-robot-cell">Piper</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">LeRobot v2.1</td>
+                <td class="num">104</td>
+                <td class="num">57,938</td>
+                <td class="num">30</td>
+                <td class="num">733</td>
+                <td class="num">2.21</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task1/real/lerobot_v2.1" target="_blank" rel="noopener">Piper/gearbox_task1/real/lerobot_v2.1/ ↗</a></td>
+              </tr>
+              <tr data-robot="Piper" data-task="gearbox_task3" data-env="real">
+                <td class="hf-robot-cell">Piper</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task3</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">LeRobot v2.1</td>
+                <td class="num">105</td>
+                <td class="num">55,244</td>
+                <td class="num">30</td>
+                <td class="num">740</td>
+                <td class="num">2.37</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task3/real/lerobot_v2.1" target="_blank" rel="noopener">Piper/gearbox_task3/real/lerobot_v2.1/ ↗</a></td>
+              </tr>
+              <tr data-robot="Piper" data-task="taskboard" data-env="real">
+                <td class="hf-robot-cell">Piper</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span></div></td>
+                <td><span class="hf-env-pill is-real">real</span></td>
+                <td class="hf-format-text">LeRobot v2.1</td>
+                <td class="num">102</td>
+                <td class="num">266,790</td>
+                <td class="num">30</td>
+                <td class="num">720</td>
+                <td class="num">12.18</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/taskboard/real/lerobot_v2.1" target="_blank" rel="noopener">Piper/taskboard/real/lerobot_v2.1/ ↗</a></td>
+              </tr>
+              <tr class="is-pending" data-robot="Piper" data-task="gearbox_task1" data-env="sim" data-pending="true">
+                <td class="hf-robot-cell">Piper</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task1</span><span class="hf-variant-pill">placeholder</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">pending</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task1/sim" target="_blank" rel="noopener">Piper/gearbox_task1/sim/ ↗</a></td>
+              </tr>
+              <tr class="is-pending" data-robot="Piper" data-task="gearbox_task3" data-env="sim" data-pending="true">
+                <td class="hf-robot-cell">Piper</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">gearbox_task3</span><span class="hf-variant-pill">placeholder</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">pending</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task3/sim" target="_blank" rel="noopener">Piper/gearbox_task3/sim/ ↗</a></td>
+              </tr>
+              <tr class="is-pending" data-robot="Piper" data-task="taskboard" data-env="sim" data-pending="true">
+                <td class="hf-robot-cell">Piper</td>
+                <td><div class="hf-task-cell"><span class="hf-task-code">taskboard</span><span class="hf-variant-pill">placeholder</span></div></td>
+                <td><span class="hf-env-pill is-sim">sim</span></td>
+                <td class="hf-format-text">pending</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td><a class="hf-link-pill" href="https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/taskboard/sim" target="_blank" rel="noopener">Piper/taskboard/sim/ ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hf-drawers">
+        <details class="hf-drawer">
+          <summary>
+            <span>📁 Repository File Structure (<code>roco-gearbox-taskboard/</code>)</span>
+            <span class="hf-drawer-hint">Expand directory tree ▾</span>
+          </summary>
+          <div class="hf-drawer-body">
+            <pre class="hf-code-pre">roco-gearbox-taskboard/
+├── README.md
+├── SOURCES.csv
+├── R1/
+│   ├── gearbox_task1/
+│   │   ├── real/
+│   │   │   └── h5/  [216 episodes, 863.50 GB]
+│   │   │       ├── *.h5  (216 files, 863.50 GB)
+│   │   │       └── SHA256SUMS.txt
+│   │   └── sim/
+│   │       └── hdf5/  [191 episodes, 181.77 GB]
+│   │           ├── *.hdf5  (191 files, 181.77 GB)
+│   │           └── SHA256SUMS.txt
+│   └── gearbox_task3/
+│       └── real/
+│           └── h5/  [220 episodes, 510.28 GB]
+│               ├── *.h5  (220 files, 510.28 GB)
+│               └── SHA256SUMS.txt
+├── R1_Lite/
+│   ├── gearbox_task1/
+│   │   ├── real/
+│   │   │   └── h5/  [199 episodes, 391.71 GB]
+│   │   │       ├── *.h5  (199 files, 391.71 GB)
+│   │   │       └── SHA256SUMS.txt
+│   │   └── sim/
+│   │       └── hdf5/  [110 episodes, 422.16 GB]
+│   │           ├── *.hdf5  (110 files, 422.16 GB)
+│   │           └── SHA256SUMS.txt
+│   ├── gearbox_task3/
+│   │   └── real/
+│   │       └── h5/  [199 episodes, 266.01 GB]
+│   │           ├── *.h5  (199 files, 266.01 GB)
+│   │           └── SHA256SUMS.txt
+│   └── taskboard/
+│       ├── real/
+│       │   └── lerobot_v3/  [51 episodes, 4.11 GB]
+│       │       ├── data/  (1 file, 0.01 GB)
+│       │       ├── meta/  (4 files, 0.00 GB)
+│       │       ├── videos/  (13 files, 4.10 GB)
+│       │       ├── SHA256SUMS.txt
+│       │       ├── SUBSET_VERIFIED.json
+│       │       └── TASKBOARD_EPISODE_SELECTION.json
+│       └── sim/
+│           └── lerobot_v3/
+│               ├── README.md
+│               ├── full_success/  [58 episodes, 0.41 GB]
+│               │   ├── data/  (1 file, 0.01 GB)
+│               │   ├── meta/  (4 files, 0.00 GB)
+│               │   ├── videos/  (3 files, 0.40 GB)
+│               │   ├── SHA256SUMS.txt
+│               │   ├── episode_labels.jsonl
+│               │   └── splits.json
+│               └── partial_success/  [9 episodes, 0.07 GB]
+│                   ├── data/  (1 file, 0.00 GB)
+│                   ├── meta/  (4 files, 0.00 GB)
+│                   ├── videos/  (3 files, 0.06 GB)
+│                   ├── SHA256SUMS.txt
+│                   ├── episode_labels.jsonl
+│                   └── splits.json
+├── R1_Pro/
+│   ├── gearbox_task1/
+│   │   ├── real/
+│   │   │   ├── h5_raw/  [120 episodes, 11.00 GB]
+│   │   │   │   ├── *.h5  (120 files, 11.00 GB)
+│   │   │   │   └── SHA256SUMS.txt
+│   │   │   └── lerobot_v3/  [120 episodes, 1.52 GB]
+│   │   │       ├── data/  (1 file, 0.01 GB)
+│   │   │       ├── meta/  (4 files, 0.00 GB)
+│   │   │       ├── videos/  (9 files, 1.51 GB)
+│   │   │       ├── SHA256SUMS.txt
+│   │   │       └── r1pro_conversion_report.json
+│   │   └── sim/
+│   │       └── hdf5/  [103 episodes, 431.10 GB]
+│   │           ├── *.hdf5  (103 files, 431.10 GB)
+│   │           └── SHA256SUMS.txt
+│   ├── gearbox_task3/
+│   │   └── real/
+│   │       ├── h5_raw/  [120 episodes, 4.61 GB]
+│   │       │   ├── *.h5  (120 files, 4.61 GB)
+│   │       │   └── SHA256SUMS.txt
+│   │       └── lerobot_v3/  [120 episodes, 0.61 GB]
+│   │           ├── data/  (1 file, 0.00 GB)
+│   │           ├── meta/  (4 files, 0.00 GB)
+│   │           ├── videos/  (5 files, 0.61 GB)
+│   │           ├── SHA256SUMS.txt
+│   │           └── r1pro_conversion_report.json
+│   └── taskboard/
+│       └── sim/
+│           └── lerobot_v3/
+│               ├── README.md
+│               ├── full_success/  [50 episodes, 0.36 GB]
+│               │   ├── data/  (1 file, 0.02 GB)
+│               │   ├── meta/  (4 files, 0.00 GB)
+│               │   ├── videos/  (3 files, 0.34 GB)
+│               │   ├── SHA256SUMS.txt
+│               │   ├── episode_labels.jsonl
+│               │   └── splits.json
+│               └── partial_success/  [13 episodes, 0.10 GB]
+│                   ├── data/  (1 file, 0.00 GB)
+│                   ├── meta/  (4 files, 0.00 GB)
+│                   ├── videos/  (3 files, 0.09 GB)
+│                   ├── SHA256SUMS.txt
+│                   ├── episode_labels.jsonl
+│                   └── splits.json
+└── Piper/
+    ├── gearbox_task1/
+    │   ├── real/
+    │   │   └── lerobot_v2.1/  [104 episodes, 2.21 GB]
+    │   │       ├── data/  (104 files, 0.01 GB)
+    │   │       ├── meta/  (5 files, 0.00 GB)
+    │   │       ├── videos/  (624 files, 2.21 GB)
+    │   │       └── SHA256SUMS.txt
+    │   └── sim/  [placeholder, data pending]
+    │       └── README.md
+    ├── gearbox_task3/
+    │   ├── real/
+    │   │   └── lerobot_v2.1/  [105 episodes, 2.37 GB]
+    │   │       ├── data/  (105 files, 0.01 GB)
+    │   │       ├── meta/  (5 files, 0.00 GB)
+    │   │       ├── videos/  (630 files, 2.37 GB)
+    │   │       └── SHA256SUMS.txt
+    │   └── sim/  [placeholder, data pending]
+    │       └── README.md
+    └── taskboard/
+        ├── real/
+        │   └── lerobot_v2.1/  [102 episodes, 12.18 GB]
+        │       ├── data/  (102 files, 0.02 GB)
+        │       ├── meta/  (5 files, 0.00 GB)
+        │       ├── videos/  (612 files, 12.16 GB)
+        │       ├── README.md
+        │       └── SHA256SUMS.txt
+        └── sim/  [placeholder, data pending]
+            └── README.md</pre>
+          </div>
+        </details>
+
+        <details class="hf-drawer">
+          <summary>
+            <span>⚡ Download a Single Subset via Python &amp; Verify Checksums</span>
+            <span class="hf-drawer-hint">Expand snippet ▾</span>
+          </summary>
+          <div class="hf-drawer-body">
+            <pre class="hf-code-pre">from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "rocochallenge1/roco-gearbox-taskboard",
+    repo_type="dataset",
+    allow_patterns="R1_Pro/gearbox_task1/real/lerobot_v3/*",
+    local_dir="roco-gearbox-taskboard",
+)
+
+# Verify SHA-256 checksums inside any downloaded setting leaf:
+# cd roco-gearbox-taskboard/R1_Pro/gearbox_task1/real/lerobot_v3 &amp;&amp; sha256sum -c SHA256SUMS.txt</pre>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <section id="dataset">
     <div class="wrap">
@@ -2359,7 +3371,7 @@
                 <div class="ef-chip-grid">
                   <span class="ef-chip">RGB-D · 3 Views</span>
                   <span class="ef-chip">Joint &amp; Pose</span>
-                  <span class="ef-chip">717k+ Frames</span>
+                  <span class="ef-chip">2,210 Episodes</span>
                   <span class="ef-chip">Hugging Face</span>
                 </div>
               </div>
@@ -2385,7 +3397,7 @@
                   </svg>
                 </div>
                 <h5 class="ef-card-title">RoCo Dataset</h5>
-                <p class="ef-card-sub">2.3 TB · HF Hub</p>
+                <p class="ef-card-sub">3.11 TB · HF Hub</p>
               </div>
 
               <div class="ef-stream" aria-hidden="true">
@@ -2542,7 +3554,7 @@
                 <span class="ef-stage-pill">Step 04</span>
                 <h4>Policy Deployment &amp; Real-world Testing</h4>
               </div>
-              <p class="ef-stage-desc">Our team downloads your weights, deploys the policy onto physical robots, and executes standardized trials across four scenes.</p>
+              <p class="ef-stage-desc">Our team downloads your weights, deploys the policy onto physical robots, and executes standardized trials across four robot-task setups.</p>
             </div>
 
             <div class="ef-deploy-strip">
@@ -2564,7 +3576,7 @@
                 </span>
               </div>
               <div class="ef-telemetry">
-                <span class="ef-telemetry-text" id="ef-telemetry-text">Evaluating Episode 03/10 · Running Policy…</span>
+                <span class="ef-telemetry-text" id="ef-telemetry-text">Evaluating Episode 03/10 · R1 Pro · Gearbox…</span>
                 <div class="ef-telemetry-bar" aria-hidden="true">
                   <div class="ef-telemetry-fill" id="ef-telemetry-fill"></div>
                 </div>
@@ -2574,76 +3586,44 @@
             <div class="ef-scene-grid">
               <article class="ef-scene-card is-scanning" data-scene-idx="0">
                 <div class="scene-slot">
-                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_1.jpg" alt="Scene 1 Gearbox Assembly" /> -->
-                  <div class="scene-placeholder-inner">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
-                      <circle cx="12" cy="12" r="3.2" />
-                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
-                    </svg>
-                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
-                  </div>
+                  <img src="eval/R1Pro_gearbox.jpg" alt="R1 Pro Gearbox real-world evaluation setup" decoding="async" />
                   <div class="ef-scan-line" aria-hidden="true"></div>
                 </div>
                 <div class="ef-scene-meta">
-                  <span class="ef-scene-title">Scene 1 · Gearbox Assembly</span>
-                  <span class="ef-scene-state">Active</span>
+                  <span class="ef-scene-title">R1 Pro · Gearbox</span>
+                  <span class="ef-scene-state">Running</span>
                 </div>
               </article>
 
               <article class="ef-scene-card" data-scene-idx="1">
                 <div class="scene-slot">
-                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_2.jpg" alt="Scene 2 Partial State Resume" /> -->
-                  <div class="scene-placeholder-inner">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
-                      <circle cx="12" cy="12" r="3.2" />
-                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
-                    </svg>
-                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
-                  </div>
+                  <img class="is-r1lite" src="eval/R1Lite_gearbox.jpg" alt="R1 Lite Gearbox real-world evaluation setup" decoding="async" />
                   <div class="ef-scan-line" aria-hidden="true"></div>
                 </div>
                 <div class="ef-scene-meta">
-                  <span class="ef-scene-title">Scene 2 · Partial State Resume</span>
+                  <span class="ef-scene-title">R1 Lite · Gearbox</span>
                   <span class="ef-scene-state">Queued</span>
                 </div>
               </article>
 
               <article class="ef-scene-card" data-scene-idx="2">
                 <div class="scene-slot">
-                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_3.jpg" alt="Scene 3 Error Recovery" /> -->
-                  <div class="scene-placeholder-inner">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
-                      <circle cx="12" cy="12" r="3.2" />
-                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
-                    </svg>
-                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
-                  </div>
+                  <img src="eval/Piper_gearbox.jpg" alt="Piper Gearbox real-world evaluation setup" decoding="async" />
                   <div class="ef-scan-line" aria-hidden="true"></div>
                 </div>
                 <div class="ef-scene-meta">
-                  <span class="ef-scene-title">Scene 3 · Error Recovery</span>
+                  <span class="ef-scene-title">Piper · Gearbox</span>
                   <span class="ef-scene-state">Queued</span>
                 </div>
               </article>
 
               <article class="ef-scene-card" data-scene-idx="3">
                 <div class="scene-slot">
-                  <!-- Replace placeholder with real image: <img src="assert/eval_scene_4.jpg" alt="Scene 4 Industrial Taskboard" /> -->
-                  <div class="scene-placeholder-inner">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
-                      <circle cx="12" cy="12" r="3.2" />
-                      <path d="M12 7v1.5M12 15.5V17M7 12h1.5M15.5 12H17" />
-                    </svg>
-                    <span class="scene-placeholder-label">Scene Photo Placeholder<br />(Upload Pending)</span>
-                  </div>
+                  <img src="eval/Piper_taskboard.jpg" alt="Piper Taskboard real-world evaluation setup" decoding="async" />
                   <div class="ef-scan-line" aria-hidden="true"></div>
                 </div>
                 <div class="ef-scene-meta">
-                  <span class="ef-scene-title">Scene 4 · Industrial Taskboard</span>
+                  <span class="ef-scene-title">Piper · Taskboard</span>
                   <span class="ef-scene-state">Queued</span>
                 </div>
               </article>
@@ -3620,10 +4600,10 @@
 
       const runStage4 = () => {
         const telemetrySteps = [
-          { text: 'Evaluating Episode 03/10 · Running Policy…', pct: '28%' },
-          { text: 'Evaluating Episode 05/10 · Partial Resume…', pct: '54%' },
-          { text: 'Evaluating Episode 08/10 · Error Recovery…', pct: '78%' },
-          { text: 'Evaluating Episode 10/10 · Taskboard Eval…', pct: '100%' }
+          { text: 'Evaluating Episode 03/10 · R1 Pro · Gearbox…', pct: '25%' },
+          { text: 'Evaluating Episode 05/10 · R1 Lite · Gearbox…', pct: '50%' },
+          { text: 'Evaluating Episode 08/10 · Piper · Gearbox…', pct: '75%' },
+          { text: 'Evaluating Episode 10/10 · Piper · Taskboard…', pct: '100%' }
         ];
 
         const activateScene = (activeIdx) => {
@@ -3791,6 +4771,85 @@
       }
 
       goToStep(0);
+    })();
+
+    // Hugging Face Dataset Settings Filter Controller
+    (() => {
+      const tbody = document.getElementById('hf-settings-tbody');
+      if (!tbody) return;
+
+      const rows = [...tbody.querySelectorAll('tr')];
+      const robotBtns = [...document.querySelectorAll('[data-filter-robot]')];
+      const taskBtns = [...document.querySelectorAll('[data-filter-task]')];
+      const envBtns = [...document.querySelectorAll('[data-filter-env]')];
+      const jumpTaskBtns = [...document.querySelectorAll('[data-jump-task]')];
+      const countEl = document.getElementById('hf-filter-count');
+      const tableCard = document.getElementById('hf-settings-card');
+
+      let activeRobot = 'all';
+      let activeTask = 'all';
+      let activeEnv = 'all';
+
+      const applyFilter = () => {
+        let activeCount = 0;
+        let pendingCount = 0;
+
+        rows.forEach((row) => {
+          const matchRobot = activeRobot === 'all' || row.dataset.robot === activeRobot;
+          const matchTask = activeTask === 'all' || row.dataset.task === activeTask;
+          const matchEnv = activeEnv === 'all' || row.dataset.env === activeEnv;
+          const visible = matchRobot && matchTask && matchEnv;
+          row.hidden = !visible;
+          if (visible) {
+            if (row.dataset.pending === 'true') pendingCount += 1;
+            else activeCount += 1;
+          }
+        });
+
+        robotBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.filterRobot === activeRobot));
+        taskBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.filterTask === activeTask));
+        envBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.filterEnv === activeEnv));
+
+        if (countEl) {
+          const pendingText = pendingCount > 0 ? ` (+${pendingCount} pending)` : '';
+          countEl.textContent = `${activeCount} setting${activeCount === 1 ? '' : 's'}${pendingText}`;
+        }
+      };
+
+      robotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRobot = btn.dataset.filterRobot;
+          applyFilter();
+        });
+      });
+
+      taskBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTask = btn.dataset.filterTask;
+          applyFilter();
+        });
+      });
+
+      envBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeEnv = btn.dataset.filterEnv;
+          applyFilter();
+        });
+      });
+
+      jumpTaskBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRobot = 'all';
+          activeEnv = 'all';
+          activeTask = btn.dataset.jumpTask;
+          applyFilter();
+          if (tableCard) {
+            tableCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      applyFilter();
     })();
 
   </script>
